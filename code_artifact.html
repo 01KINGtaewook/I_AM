@@ -34,11 +34,9 @@
         }
     </script>
     <style>
-        /* Planfit Style Premium CSS */
         body {
             background-color: #0a0a0c;
         }
-        /* 네온 형광 이펙트 */
         .neon-glow {
             text-shadow: 0 0 10px rgba(0, 230, 118, 0.6), 0 0 20px rgba(0, 230, 118, 0.3);
         }
@@ -46,7 +44,6 @@
             box-shadow: 0 0 15px rgba(0, 230, 118, 0.15);
             border-color: #00E676;
         }
-        /* 커스텀 스크롤바 */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -62,12 +59,7 @@
         }
         canvas {
             touch-action: none;
-            cursor: grab;
         }
-        canvas:active {
-            cursor: grabbing;
-        }
-        /* 부드러운 전환 */
         .transition-all-300 {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -75,6 +67,7 @@
 </head>
 <body class="bg-brandDark text-zinc-100 font-sans min-h-screen flex flex-col antialiased">
 
+    <!-- HEADER -->
     <header class="border-b border-zinc-900 bg-brandDark/90 backdrop-blur sticky top-0 z-40 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
@@ -83,7 +76,7 @@
                 </div>
                 <div>
                     <span class="font-montserrat font-black text-xl tracking-tight text-white block">TAEWOOK<span class="text-brandAccent"> ROUTINE</span></span>
-                    <span class="text-[9px] text-brandGray font-bold tracking-wider uppercase">Interactive 3D Muscle Guide</span>
+                    <span class="text-[9px] text-brandGray font-bold tracking-wider uppercase">3D Muscle Tracker & Planner</span>
                 </div>
             </div>
             <nav class="hidden md:flex items-center space-x-8">
@@ -99,6 +92,7 @@
     </header>
 
     <main class="flex-grow">
+        <!-- BRAND STORY / HERO SECTION -->
         <section id="brand-story" class="relative overflow-hidden py-16 sm:py-20 border-b border-zinc-900 bg-gradient-to-b from-brandDark to-brandSurface">
             <div class="absolute inset-0 opacity-5 pointer-events-none">
                 <div class="absolute -top-40 -left-40 w-96 h-96 bg-brandAccent rounded-full blur-3xl"></div>
@@ -124,7 +118,6 @@
                             <span class="text-brandAccent font-semibold">정밀한 그린 포인트 자극 지도</span>가 완벽한 트레이닝을 안내합니다.
                         </p>
                         
-                        <!-- 스토리텔링 카드 영역 (요청에 따른 축소 및 리모델링) -->
                         <div class="bg-brandSurface/60 border border-zinc-800/80 p-6 rounded-2xl text-sm leading-relaxed text-zinc-300 relative group transition-all duration-300">
                             <i class="fa-solid fa-quote-left text-brandAccent/20 text-3xl absolute top-3 left-3"></i>
                             <div class="pl-6 relative z-10 space-y-2">
@@ -145,7 +138,6 @@
                         </div>
                     </div>
 
-                    <!-- 실시간 통계 하이라이트 -->
                     <div class="lg:col-span-5 grid grid-cols-2 gap-4">
                         <div class="bg-brandSurface border border-zinc-800 p-5 rounded-2xl hover:border-brandAccent/20 transition duration-300">
                             <div class="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center text-brandAccent mb-4 border border-zinc-800">
@@ -166,7 +158,7 @@
                                 <div class="w-8 h-8 rounded-lg bg-zinc-900 flex items-center justify-center text-brandAccent border border-zinc-800">
                                     <i class="fa-solid fa-magnifying-glass"></i>
                                 </div>
-                                <h3 class="font-bold text-white text-sm">64종 프리미엄 운동 데이터 세트</h3>
+                                <h3 class="font-bold text-white text-sm">63종 프리미엄 운동 데이터 세트</h3>
                             </div>
                             <p class="text-xs text-brandGray">가장 많이 쓰이는 기구 훈련과 맨몸 훈련, 프리 웨이트, 그리고 유산소 장비까지 하나하나 꼼꼼하게 빌트인 탑재했습니다.</p>
                         </div>
@@ -175,6 +167,7 @@
             </div>
         </section>
 
+        <!-- WORKOUT GUIDE SECTION (3D + 63 Exercises Database) -->
         <section id="workout-guide" class="py-16 sm:py-24 border-b border-zinc-900">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-10">
@@ -202,7 +195,7 @@
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                         <i class="fa-solid fa-magnifying-glass text-brandGray text-sm"></i>
                     </div>
-                    <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="64가지 운동 검색 (예: 스쿼트, 벤치, 풀다운...)" class="w-full pl-10 pr-4 py-3 bg-brandSurface border border-zinc-800 rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-brandAccent focus:ring-1 focus:ring-brandAccent transition duration-200">
+                    <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="63가지 운동 검색 (예: 스쿼트, 벤치, 풀다운...)" class="w-full pl-10 pr-4 py-3 bg-brandSurface border border-zinc-800 rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-brandAccent focus:ring-1 focus:ring-brandAccent transition duration-200">
                 </div>
 
                 <!-- 3D 플레이그라운드 본체 -->
@@ -213,7 +206,7 @@
                         <!-- JS 데이터 렌더링 -->
                     </div>
 
-                    <!-- 오른쪽: 실시간 고품질 3D식 볼륨 캐릭터 모션 가이드 (Canvas) & 인체 자극 맵 -->
+                    <!-- 오른쪽: 실시간 고품질 3D식 볼륨 캐릭터 모션 가이드 (Canvas/Video) & 인체 자극 맵 -->
                     <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-12 gap-6 bg-brandSurface border border-zinc-800/80 rounded-3xl p-6 relative">
                         
                         <!-- 모션 및 기본 디스크립션 -->
@@ -230,18 +223,20 @@
                                 <p class="text-xs text-brandGray font-medium font-montserrat" id="motion-eng">Deadlift</p>
                             </div>
 
-                            <!-- 동작 Canvas 컨테이너 (3D 드래그 회전 인터랙션 지원) -->
-                            <div class="bg-brandDark rounded-2xl border border-zinc-800/80 relative overflow-hidden flex items-center justify-center p-4 aspect-[4/3] w-full group">
-                                <canvas id="motionCanvas" class="w-full h-full max-h-[280px]"></canvas>
+                            <!-- 동작 미디어 컨테이너 (Canvas 및 Video 하이브리드) -->
+                            <div class="bg-brandDark rounded-2xl border border-zinc-800/80 relative overflow-hidden flex items-center justify-center p-4 aspect-[4/3] w-full">
+                                <canvas id="motionCanvas" class="w-full h-full max-h-[280px] hidden"></canvas>
+                                <video id="motionVideo" class="w-full h-full max-h-[280px] object-cover rounded-xl hidden" autoplay loop muted playsinline></video>
                                 
-                                <div class="absolute top-3 right-3 bg-brandSurface/80 backdrop-blur px-2.5 py-1 rounded-lg text-[9px] text-zinc-400 flex items-center space-x-1.5 border border-zinc-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div id="drag-hint-badge" class="absolute top-3 right-3 bg-brandSurface/80 backdrop-blur px-2.5 py-1 rounded-lg text-[9px] text-brandGray border border-zinc-800 flex items-center space-x-1 transition duration-300 pointer-events-none">
                                     <i class="fa-solid fa-arrows-spin text-brandAccent"></i>
-                                    <span>마우스 드래그로 360° 회전</span>
+                                    <span>3D 드래그 회전 가능</span>
                                 </div>
-
                                 <div class="absolute bottom-3 left-3 bg-brandSurface/90 backdrop-blur px-3 py-1 rounded-lg text-[10px] text-brandGray flex items-center space-x-2 border border-zinc-800">
-                                    <i class="fa-solid fa-cube text-brandAccent animate-spin"></i>
-                                    <span>3D 볼륨 근육 셰이더 연동 중</span>
+                                    <span id="rendering-engine-text" class="flex items-center space-x-2">
+                                        <i class="fa-solid fa-cube text-brandAccent animate-spin"></i>
+                                        <span>3D 볼륨 근육 셰이더 연동 중</span>
+                                    </span>
                                 </div>
                             </div>
 
@@ -279,7 +274,7 @@
                                     <path id="muscle-lats" d="M 104 52 L 112 85 L 115 62 Z M 136 52 L 128 85 L 125 62 Z" fill="#32323c" class="transition-all-300"/>
                                     <!-- 어깨 삼각근 -->
                                     <path id="muscle-deltoids" d="M 29 44 C 27 50, 31 56, 33 50 M 71 44 C 73 50, 69 56, 67 50" stroke="#32323c" stroke-width="4" fill="none" class="transition-all-300"/>
-                                    <path id="muscle-deltoids-back" d="M 99 44 Q 103 48 103 50 M 141 44 Q 137 48 137 50" stroke="#32323c" stroke-width="4" fill="none" class="transition-all-300"/>
+                                    <path id="muscle-deltoids-back" d="M 99 44 C 97 50, 101 56, 103 50 M 141 44 C 143 50, 139 56, 137 50" stroke="#32323c" stroke-width="4" fill="none" class="transition-all-300"/>
                                     <!-- 이두근 -->
                                     <path id="muscle-biceps" d="M 29 55 L 27 72 M 71 55 L 73 72" stroke="#32323c" stroke-width="3" stroke-linecap="round" class="transition-all-300"/>
                                     <!-- 삼두근 -->
@@ -312,6 +307,7 @@
             </div>
         </section>
 
+        <!-- ROUTINE CALENDAR SECTION -->
         <section id="routine-planner" class="py-16 sm:py-24 bg-gradient-to-b from-brandDark to-brandSurface">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-12">
@@ -382,12 +378,12 @@
                             <!-- JS 렌더링 -->
                         </div>
 
-                        <!-- 간편 추가 엔진 폼 (요청된 부위별 대분류 정렬 UI 적용) -->
+                        <!-- 간편 추가 엔진 폼 (부위별 나열 구조) -->
                         <div class="space-y-3 border-t border-zinc-800/80 pt-4">
                             <label class="block text-xs font-bold text-brandGray uppercase tracking-wider">간편 신속 추가</label>
                             <div class="flex gap-2">
                                 <select id="workout-select-dropdown" class="flex-grow bg-brandDark border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brandAccent transition">
-                                    <!-- JS 동적으로 <optgroup> 구분 배치 채워짐 -->
+                                    <!-- JS 로딩 -->
                                 </select>
                                 <button onclick="addWorkoutToSelectedDay()" class="px-4 py-2.5 bg-brandAccent text-zinc-950 font-black text-xs rounded-xl hover:bg-brandAccentDim transition flex items-center justify-center space-x-1 shadow-md shadow-brandAccent/10">
                                     <i class="fa-solid fa-plus"></i>
@@ -442,90 +438,89 @@
 
     <script>
         /* ==========================================================================
-           1. 64개 정밀 운동 데이터베이스 탑재
+           1. 63개 정밀 운동 데이터베이스 탑재
            ========================================================================== */
         const WORKOUT_DATABASE = [
             // 등 (Back) - 11개
-            { id: 'deadlift', name: '데드리프트', engName: 'Deadlift', category: 'back', categoryKor: '등', muscleGroup: '광배근, 척추기립근, 대둔근', description: '등 전체와 후면 사슬 전체를 단련하는 3대 전신 운동 중 하나입니다.', animType: 'deadlift', svgTarget: 'muscle-lats' },
-            { id: 'barbell-row', name: '바벨 로우', engName: 'Barbell Row', category: 'back', categoryKor: '등', muscleGroup: '광배근, 승모근, 대원근', description: '등의 전체적인 두께를 형성하는 핵심 프리 웨이트 바벨 수축 운동입니다.', animType: 'row', svgTarget: 'muscle-lats' },
-            { id: 'pull-up', name: '풀 업', engName: 'Pull Up', category: 'back', categoryKor: '등', muscleGroup: '광배근, 대원근, 상완이두근', description: '체중을 활용하여 등의 넓이를 극대화하는 최고의 등 운동입니다.', animType: 'pullup', svgTarget: 'muscle-lats' },
-            { id: 'lat-pulldown', name: '랫 풀다운', engName: 'Lat Pulldown', category: 'back', categoryKor: '등', muscleGroup: '광배근, 대원근', description: '머신을 이용해 광배근을 안전하고 효과적으로 넓히는 대중적인 훈련입니다.', animType: 'pulldown', svgTarget: 'muscle-lats' },
-            { id: 'dumbbell-row', name: '덤벨 로우', engName: 'Dumbbell Row', category: 'back', categoryKor: '등', muscleGroup: '광배근, 후면 삼각근, 승모근', description: '덤벨의 자유로운 가동범위로 등 근육의 안쪽 깊은 곳까지 쥐어짜는 고립 훈련입니다.', animType: 'row', svgTarget: 'muscle-lats' },
-            { id: 'seated-row-machine', name: '시티드 로우 머신', engName: 'Seated Row Machine', category: 'back', categoryKor: '등', muscleGroup: '광배근 중부, 능형근', description: '머신의 안정성을 살려 등 후면 전체에 균일한 강한 압박을 줍니다.', animType: 'row', svgTarget: 'muscle-lats' },
-            { id: 't-bar-row', name: '티 바 로우', engName: 'T-Bar Row', category: 'back', categoryKor: '등', muscleGroup: '광배근 하부, 승모근 하부', description: '중량 제어가 우수하고 등 안쪽 프레임을 굵고 강인하게 채우는 머신입니다.', animType: 'row', svgTarget: 'muscle-lats' },
-            { id: 'arm-pulldown', name: '암 풀다운', engName: 'Arm Pulldown', category: 'back', categoryKor: '등', muscleGroup: '광배근, 삼두근 장두', description: '팔꿈치를 고정한 채 고립하여 오직 등의 수축과 긴장만으로 바를 내리는 자극 운동입니다.', animType: 'pulldown', svgTarget: 'muscle-lats' },
-            { id: 'low-row-machine', name: '로우 로우 머신', engName: 'Low Row Machine', category: 'back', categoryKor: '등', muscleGroup: '광배근 하부, 능형근', description: '아래에서 대각선 위로 당기는 궤적으로 등 하부의 두께감을 극대화합니다.', animType: 'row', svgTarget: 'muscle-lats' },
-            { id: 'high-row-machine', name: '하이 로우 머신', engName: 'High Row Machine', category: 'back', categoryKor: '등', muscleGroup: '광배근 상부, 대원근', description: '대각선 위에서 아래로 원을 그리며 광배근 바깥쪽을 채우는 머신입니다.', animType: 'pulldown', svgTarget: 'muscle-lats' },
-            { id: 'seated-cable-row', name: '시티드 케이블 로우', engName: 'Seated Cable Row', category: 'back', categoryKor: '등', muscleGroup: '광배근 중하부, 승모근', description: '지속적인 장력이 부과되는 케이블을 당겨 마지막 수축까지 등을 타격합니다.', animType: 'row', svgTarget: 'muscle-lats' },
+            { id: 'deadlift', name: '데드리프트', engName: 'Deadlift', category: 'back', categoryKor: '등', muscleGroup: '광배근, 척추기립근, 대둔근', description: '등 전체와 후면 사슬 전체를 단련하는 3대 전신 운동 중 하나입니다.', animType: 'deadlift', videoId: '1001', svgTarget: 'muscle-lats' },
+            { id: 'barbell-row', name: '바벨 로우', engName: 'Barbell Row', category: 'back', categoryKor: '등', muscleGroup: '광배근, 승모근, 대원근', description: '등의 전체적인 두께를 형성하는 핵심 프리 웨이트 바벨 수축 운동입니다.', animType: 'row', videoId: '1002', svgTarget: 'muscle-lats' },
+            { id: 'pull-up', name: '풀 업', engName: 'Pull Up', category: 'back', categoryKor: '등', muscleGroup: '광배근, 대원근, 상완이두근', description: '체중을 활용하여 등의 넓이를 극대화하는 최고의 등 운동입니다.', animType: 'pullup', videoId: '1003', svgTarget: 'muscle-lats' },
+            { id: 'lat-pulldown', name: '랫 풀다운', engName: 'Lat Pulldown', category: 'back', categoryKor: '등', muscleGroup: '광배근, 대원근', description: '머신을 이용해 광배근을 안전하고 효과적으로 넓히는 대중적인 훈련입니다.', animType: 'pulldown', videoId: '1005', svgTarget: 'muscle-lats' },
+            { id: 'dumbbell-row', name: '덤벨 로우', engName: 'Dumbbell Row', category: 'back', categoryKor: '등', muscleGroup: '광배근, 후면 삼각근, 승모근', description: '덤벨의 자유로운 가동범위로 등 근육의 안쪽 깊은 곳까지 쥐어짜는 고립 훈련입니다.', animType: 'row', videoId: '1025', svgTarget: 'muscle-lats' },
+            { id: 'seated-row-machine', name: '시티드 로우 머신', engName: 'Seated Row Machine', category: 'back', categoryKor: '등', muscleGroup: '광배근 중부, 능형근', description: '머신의 안정성을 살려 등 후면 전체에 균일한 강한 압박을 줍니다.', animType: 'row', videoId: '1011', svgTarget: 'muscle-lats' },
+            { id: 't-bar-row', name: '티 바 로우', engName: 'T-Bar Row', category: 'back', categoryKor: '등', muscleGroup: '광배근 하부, 승모근 하부', description: '중량 제어가 우수하고 등 안쪽 프레임을 굵고 강인하게 채우는 머신입니다.', animType: 'row', videoId: '1017', svgTarget: 'muscle-lats' },
+            { id: 'arm-pulldown', name: '암 풀다운', engName: 'Arm Pulldown', category: 'back', categoryKor: '등', muscleGroup: '광배근, 삼두근 장두', description: '팔꿈치를 고정한 채 고립하여 오직 등의 수축과 긴장만으로 바를 내리는 자극 운동입니다.', animType: 'pulldown', videoId: '1023', svgTarget: 'muscle-lats' },
+            { id: 'low-row-machine', name: '로우 로우 머신', engName: 'Low Row Machine', category: 'back', categoryKor: '등', muscleGroup: '광배근 하부, 능형근', description: '아래에서 대각선 위로 당기는 궤적으로 등 하부의 두께감을 극대화합니다.', animType: 'row', videoId: '1020', svgTarget: 'muscle-lats' },
+            { id: 'high-row-machine', name: '하이 로우 머신', engName: 'High Row Machine', category: 'back', categoryKor: '등', muscleGroup: '광배근 상부, 대원근', description: '대각선 위에서 아래로 원을 그리며 광배근 바깥쪽을 채우는 머신입니다.', animType: 'pulldown', videoId: '1032', svgTarget: 'muscle-lats' },
+            { id: 'seated-cable-row', name: '시티드 케이블 로우', engName: 'Seated Cable Row', category: 'back', categoryKor: '등', muscleGroup: '광배근 중하부, 승모근', description: '지속적인 장력이 부과되는 케이블을 당겨 마지막 수축까지 등을 타격합니다.', animType: 'row', videoId: '1009', svgTarget: 'muscle-lats' },
 
             // 가슴 (Chest) - 11개
-            { id: 'bench-press', name: '벤치 프레스', engName: 'Bench Press', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근, 전면 삼각근, 상완삼두근', description: '가슴 운동의 기준으로 상체 전면 프레임을 전체적으로 웅장하게 발달시킵니다.', animType: 'press', svgTarget: 'muscle-pecs' },
-            { id: 'dumbbell-bench-press', name: '덤벨 벤치 프레스', engName: 'Dumbbell Bench Press', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 전체, 삼두근', description: '바벨에 비해 양 팔의 독립적인 수축과 무제한 가동 범위를 실현합니다.', animType: 'press', svgTarget: 'muscle-pecs' },
-            { id: 'dumbbell-pullover', name: '덤벨 풀오버', engName: 'Dumbbell Pullover', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 하부, 전거근, 광배근', description: '누운 채 덤벨을 머리 뒤로 넘겨 상체 전면 전체와 가슴강을 확장시키는 유서 깊은 동작입니다.', animType: 'pulldown', svgTarget: 'muscle-pecs' },
-            { id: 'pec-deck-fly', name: '펙덱 플라이', engName: 'Pec Deck Fly', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 안쪽(가슴 모으기)', description: '가슴 안쪽 라인과 중앙의 밀도를 탄탄하게 고립하여 다지는 머신입니다.', animType: 'fly', svgTarget: 'muscle-pecs' },
-            { id: 'push-up', name: '푸쉬업', engName: 'Push Up', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근, 전면 삼각근, 코어', description: '언제 어디서나 체중만으로 가슴 전반의 탄력과 기초 근력을 완성합니다.', animType: 'press', svgTarget: 'muscle-pecs' },
-            { id: 'cable-crossover', name: '케이블 크로스 오버', engName: 'Cable Crossover', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 하부 및 내측', description: '케이블의 지속 장력을 모아 가슴 윤곽을 섬세하게 조각하듯 디자인합니다.', animType: 'fly', svgTarget: 'muscle-pecs' },
-            { id: 'dips', name: '딥스', engName: 'Dips', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 하부, 삼두근, 전면 삼각근', description: '상체를 앞으로 가볍게 숙여 가슴 하단부 라인을 칼로 벤 것처럼 명확하게 짓누릅니다.', animType: 'press', svgTarget: 'muscle-pecs' },
-            { id: 'chest-press-machine', name: '체스트 프레스 머신', engName: 'Chest Press Machine', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 전체', description: '동선이 고정되어 고중량도 안전하게 밀고 흔들림 없는 타격감을 보장합니다.', animType: 'press', svgTarget: 'muscle-pecs' },
-            { id: 'incline-bench-press', name: '인클라인 벤치 프레스', engName: 'Incline Bench Press', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 상부 (윗가슴)', description: '바벨 벤치를 경사로 설정해 남성다운 넓고 위로 불룩한 가슴을 구축합니다.', animType: 'press', svgTarget: 'muscle-pecs' },
-            { id: 'incline-dumbbell-bench-press', name: '인클라인 덤벨 벤치 프레스', engName: 'Incline Dumbbell Bench Press', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 상부', description: '덤벨의 자유로운 회전으로 가슴 가장 위쪽 뼈 주변까지 볼륨을 가득 채웁니다.', animType: 'press', svgTarget: 'muscle-pecs' },
-            { id: 'dumbbell-fly', name: '덤벨 플라이', engName: 'Dumbbell Fly', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 외측 및 내측', description: '덤벨을 넓고 크게 원을 그리며 내렸다가 안으로 강하게 포옹하듯 모아 수축시킵니다.', animType: 'fly', svgTarget: 'muscle-pecs' },
+            { id: 'bench-press', name: '벤치 프레스', engName: 'Bench Press', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근, 전면 삼각근, 상완삼두근', description: '가슴 운동의 기준으로 상체 전면 프레임을 전체적으로 웅장하게 발달시킵니다.', animType: 'press', videoId: '2001', svgTarget: 'muscle-pecs' },
+            { id: 'dumbbell-bench-press', name: '덤벨 벤치 프레스', engName: 'Dumbbell Bench Press', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 전체, 삼두근', description: '바벨에 비해 양 팔의 독립적인 수축과 무제한 가동 범위를 실현합니다.', animType: 'press', videoId: '2002', svgTarget: 'muscle-pecs' },
+            { id: 'dumbbell-pullover', name: '덤벨 풀오버', engName: 'Dumbbell Pullover', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 하부, 전거근, 광배근', description: '누운 채 덤벨을 머리 뒤로 넘겨 상체 전면 전체와 가슴강을 확장시키는 유서 깊은 동작입니다.', animType: 'pulldown', videoId: '2003', svgTarget: 'muscle-pecs' },
+            { id: 'pec-deck-fly', name: '펙덱 플라이', engName: 'Pec Deck Fly', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 안쪽(가슴 모으기)', description: '가슴 안쪽 라인과 중앙의 밀도를 탄탄하게 고립하여 다지는 머신입니다.', animType: 'fly', videoId: '2004', svgTarget: 'muscle-pecs' },
+            { id: 'push-up', name: '푸쉬업', engName: 'Push Up', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근, 전면 삼각근, 코어', description: '언제 어디서나 체중만으로 가슴 전반의 탄력과 기초 근력을 완성합니다.', animType: 'press', videoId: '2006', svgTarget: 'muscle-pecs' },
+            { id: 'cable-crossover', name: '케이블 크로스 오버', engName: 'Cable Crossover', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 하부 및 내측', description: '케이블의 지속 장력을 모아 가슴 윤곽을 섬세하게 조각하듯 디자인합니다.', animType: 'fly', videoId: '2007', svgTarget: 'muscle-pecs' },
+            { id: 'dips', name: '딥스', engName: 'Dips', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 하부, 삼두근, 전면 삼각근', description: '상체를 앞으로 가볍게 숙여 가슴 하단부 라인을 칼로 벤 것처럼 명확하게 짓누릅니다.', animType: 'press', videoId: '2008', svgTarget: 'muscle-pecs' },
+            { id: 'chest-press-machine', name: '체스트 프레스 머신', engName: 'Chest Press Machine', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 전체', description: '동선이 고정되어 고중량도 안전하게 밀고 흔들림 없는 타격감을 보장합니다.', animType: 'press', videoId: '2009', svgTarget: 'muscle-pecs' },
+            { id: 'incline-bench-press', name: '인클라인 벤치 프레스', engName: 'Incline Bench Press', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 상부 (윗가슴)', description: '바벨 벤치를 경사로 설정해 남성다운 넓고 위로 불룩한 가슴을 구축합니다.', animType: 'press', videoId: '2013', svgTarget: 'muscle-pecs' },
+            { id: 'incline-dumbbell-bench-press', name: '인클라인 덤벨 벤치 프레스', engName: 'Incline Dumbbell Bench Press', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 상부', description: '덤벨의 자유로운 회전으로 가슴 가장 위쪽 뼈 주변까지 볼륨을 가득 채웁니다.', animType: 'press', videoId: '2014', svgTarget: 'muscle-pecs' },
+            { id: 'dumbbell-fly', name: '덤벨 플라이', engName: 'Dumbbell Fly', category: 'chest', categoryKor: '가슴', muscleGroup: '대흉근 외측 및 내측', description: '덤벨을 넓고 크게 원을 그리며 내렸다가 안으로 강하게 포옹하듯 모아 수축시킵니다.', animType: 'fly', videoId: '2005', svgTarget: 'muscle-pecs' },
 
             // 어깨 (Shoulders) - 10개
-            { id: 'overhead-press', name: '오버헤드 프레스', engName: 'Overhead Press', category: 'shoulders', categoryKor: '어깨', muscleGroup: '전면 및 측면 삼각근, 상체 협동근', description: '서 있는 자세로 바벨을 머리 위로 밀어 올리는 가장 원초적이고 강력한 어깨 운동입니다.', animType: 'overhead-press', svgTarget: 'muscle-deltoids' },
-            { id: 'dumbbell-shoulder-press', name: '덤벨 숄더 프레스', engName: 'Dumbbell Shoulder Press', category: 'shoulders', categoryKor: '어깨', muscleGroup: '전면 삼각근, 측면 삼각근', description: '덤벨을 사용해 어깨를 수직 높이 끝까지 부드러운 호를 그리며 타격합니다.', animType: 'overhead-press', svgTarget: 'muscle-deltoids' },
-            { id: 'shoulder-press-machine', name: '숄더 프레스 머신', engName: 'Shoulder Press Machine', category: 'shoulders', categoryKor: '어깨', muscleGroup: '전면 삼각근', description: '관절 부하 없이 오직 어깨 근육만의 강력한 가압 수축을 안전하게 가져갑니다.', animType: 'overhead-press', svgTarget: 'muscle-deltoids' },
-            { id: 'side-lateral-raise', name: '사이드 레터럴 레이즈', engName: 'Side Lateral Raise', category: 'shoulders', categoryKor: '어깨', muscleGroup: '측면 삼각근', description: '어깨를 넓혀 상체 프레임을 태평양처럼 크게 만드는 절대적인 주 무기입니다.', animType: 'raise', svgTarget: 'muscle-deltoids' },
-            { id: 'barbell-front-raise', name: '바벨 프론트 레이즈', engName: 'Barbell Front Raise', category: 'shoulders', categoryKor: '어깨', muscleGroup: '전면 삼각근', description: '바벨을 몸 전방 수평선 높이까지 곧게 밀어 올려 어깨 앞볼을 선명하게 다듬습니다.', animType: 'raise', svgTarget: 'muscle-deltoids' },
-            { id: 'face-pull', name: '페이스 풀', engName: 'Face Pull', category: 'shoulders', categoryKor: '어깨', muscleGroup: '후면 삼각근, 회전근개, 승모근 중하부', description: '케이블을 얼굴 방향으로 당겨 둥글고 완성도 높은 어깨 입체각과 어깨 안정성을 강화합니다.', animType: 'row', svgTarget: 'muscle-deltoids-back' },
-            { id: 'reverse-cable-fly', name: '리버스 케이블 플라이', engName: 'Reverse Cable Fly', category: 'shoulders', categoryKor: '어깨', muscleGroup: '후면 삼각근', description: '케이블 크로스를 반대로 뒤로 크게 펴 벌려 어깨 후방 부위 볼륨을 완벽히 모읍니다.', animType: 'fly', svgTarget: 'muscle-deltoids-back' },
-            { id: 'barbell-shrug', name: '바벨 슈러그', engName: 'Barbell Shrug', category: 'shoulders', categoryKor: '어깨', muscleGroup: '상부 승모근', description: '어깨를 으쓱하며 바벨을 수직 리프팅해 듬직하고 두꺼운 상체 마운틴 라인을 만듭니다.', animType: 'raise', svgTarget: 'muscle-deltoids-back' },
-            { id: 'bent-over-lateral-raise', name: '벤트 오버 레터럴 레이즈', engName: 'Bent Over Lateral Raise', category: 'shoulders', categoryKor: '어깨', muscleGroup: '후면 삼각근', description: '상체를 숙인 뒤 덤벨을 양 가쪽으로 던지듯 곧게 벌려 후면 삼각근을 고립합니다.', animType: 'raise', svgTarget: 'muscle-deltoids-back' },
-            { id: 'barbell-upright-row', name: '바벨 업라이트 로우', engName: 'Barbell Upright Row', category: 'shoulders', categoryKor: '어깨', muscleGroup: '측면 삼각근, 상부 승모근', description: '바를 턱 밑까지 바싹 수직 드래그하여 측면 어깨와 승모라인 경계를 명확하게 나눕니다.', animType: 'row', svgTarget: 'muscle-deltoids' },
+            { id: 'overhead-press', name: '오버헤드 프레스', engName: 'Overhead Press', category: 'shoulders', categoryKor: '어깨', muscleGroup: '전면 및 측면 삼각근, 상체 협동근', description: '서 있는 자세로 바벨을 머리 위로 밀어 올리는 가장 원초적이고 강력한 어깨 운동입니다.', animType: 'overhead-press', videoId: '3001', svgTarget: 'muscle-deltoids' },
+            { id: 'dumbbell-shoulder-press', name: '덤벨 숄더 프레스', engName: 'Dumbbell Shoulder Press', category: 'shoulders', categoryKor: '어깨', muscleGroup: '전면 삼각근, 측면 삼각근', description: '덤벨을 사용해 어깨를 수직 높이 끝까지 부드러운 호를 그리며 타격합니다.', animType: 'overhead-press', videoId: '3002', svgTarget: 'muscle-deltoids' },
+            { id: 'shoulder-press-machine', name: '숄더 프레스 머신', engName: 'Shoulder Press Machine', category: 'shoulders', categoryKor: '어깨', muscleGroup: '전면 삼각근', description: '관절 부하 없이 오직 어깨 근육만의 강력한 가압 수축을 안전하게 가져갑니다.', animType: 'overhead-press', videoId: '3004', svgTarget: 'muscle-deltoids' },
+            { id: 'side-lateral-raise', name: '사이드 레이즈', engName: 'Side Lateral Raise', category: 'shoulders', categoryKor: '어깨', muscleGroup: '측면 삼각근', description: '어깨를 넓혀 상체 프레임을 태평양처럼 크게 만드는 절대적인 주 무기입니다.', animType: 'raise', videoId: '3003', svgTarget: 'muscle-deltoids' },
+            { id: 'barbell-front-raise', name: '바벨 프론트 레이즈', engName: 'Barbell Front Raise', category: 'shoulders', categoryKor: '어깨', muscleGroup: '전면 삼각근', description: '바벨을 몸 전방 수평선 높이까지 곧게 밀어 올려 어깨 앞볼을 선명하게 다듬습니다.', animType: 'raise', videoId: '3008', svgTarget: 'muscle-deltoids' },
+            { id: 'face-pull', name: '페이스 풀', engName: 'Face Pull', category: 'shoulders', categoryKor: '어깨', muscleGroup: '후면 삼각근, 회전근개, 승모근 중하부', description: '케이블을 얼굴 방향으로 당겨 둥글고 완성도 높은 어깨 입체각과 어깨 안정성을 강화합니다.', animType: 'row', videoId: '3009', svgTarget: 'muscle-deltoids-back' },
+            { id: 'reverse-cable-fly', name: '리버스 케이블 플라이', engName: 'Reverse Cable Fly', category: 'shoulders', categoryKor: '어깨', muscleGroup: '후면 삼각근', description: '케이블 크로스를 반대로 뒤로 크게 펴 벌려 어깨 후방 부위 볼륨을 완벽히 모읍니다.', animType: 'fly', videoId: '3010', svgTarget: 'muscle-deltoids-back' },
+            { id: 'barbell-shrug', name: '펙 덱 리어 델트', engName: 'Pec Deck Rear Delt', category: 'shoulders', categoryKor: '어깨', muscleGroup: '후면 삼각근, 회전근개', description: '펙덱 머신을 거꾸로 앉아 팔을 뒤로 벌려주며 후면 삼각근을 정밀 타격하는 고립 어깨 운동입니다.', animType: 'fly', videoId: '3013', svgTarget: 'muscle-deltoids-back' },
+            { id: 'bent-over-lateral-raise', name: '벤트 오버 레터럴 레이즈', engName: 'Bent Over Lateral Raise', category: 'shoulders', categoryKor: '어깨', muscleGroup: '후면 삼각근', description: '상체를 숙인 뒤 덤벨을 양 가쪽으로 던지듯 곧게 벌려 후면 삼각근을 고립합니다.', animType: 'raise', videoId: '3015', svgTarget: 'muscle-deltoids-back' },
+            { id: 'barbell-upright-row', name: '바벨 업라이트 로우', engName: 'Barbell Upright Row', category: 'shoulders', categoryKor: '어깨', muscleGroup: '측면 삼각근, 상부 승모근', description: '바를 턱 밑까지 바싹 수직 드래그하여 측면 어깨와 승모라인 경계를 명확하게 나눕니다.', animType: 'row', videoId: '3024', svgTarget: 'muscle-deltoids' },
 
             // 하체 (Legs) - 12개
-            { id: 'barbell-squat', name: '바벨 스쿼트', engName: 'Barbell Squat', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴사두근, 대둔근, 햄스트링', description: '모든 피트니스의 기초이자 왕도이며, 막대한 하체 동력과 전신 호르몬을 자극합니다.', animType: 'squat', svgTarget: 'muscle-quads' },
-            { id: 'lunge', name: '런지', engName: 'Lunge', category: 'legs', categoryKor: '하체', muscleGroup: '대둔근, 대퇴사두근, 중둔근', description: '한 발을 넓게 딛고 앉아 비대칭 밸런스를 개선하며 힙드라이브를 극대화시킵니다.', animType: 'squat', svgTarget: 'muscle-quads' },
-            { id: 'leg-press', name: '레그 프레스', engName: 'Leg Press', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴사두근, 둔근', description: '허리에 무리를 최소화하고 고중량을 수직으로 강하게 밀어내 하체를 짓누릅니다.', animType: 'legpress', svgTarget: 'muscle-quads' },
-            { id: 'leg-curl', name: '레그 컬', engName: 'Leg Curl', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴이두근 (허벅지 뒤)', description: '하체의 완벽한 전후방 대칭을 이룰 수 있게 허벅지 뒷부분 햄스트링을 깊게 굽힙니다.', animType: 'legcurl', svgTarget: 'muscle-hamstrings' },
-            { id: 'v-squat-machine', name: '브이 스쿼트 머신', engName: 'V Squat Machine', category: 'legs', categoryKor: '하체', muscleGroup: '둔근, 대퇴사두근 전체', description: '등และ어깨를 기구에 단단히 고정한 뒤 더 넓은 가동 범위로 깊게 주저앉는 스쿼트 머신입니다.', animType: 'squat', svgTarget: 'muscle-quads' },
-            { id: 'leg-extension', name: '레그 익스텐션', engName: 'Leg Extension', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴사두근 (허벅지 앞)', description: '무릎을 가볍게 곧게 펴며 허벅지 앞 갈라지는 데코레이션 근육을 조각해냅니다.', animType: 'legextension', svgTarget: 'muscle-quads' },
-            { id: 'hack-squat-machine', name: '핵 스쿼트 머신', engName: 'Hack Squat Machine', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴사두근 외측, 대둔근', description: '사선 궤적으로 고정되어 허리 스트레스를 전혀 주지 않고 하체를 터트려 발달시킵니다.', animType: 'squat', svgTarget: 'muscle-quads' },
-            { id: 'calf-raise-machine', name: '카프 레이즈 머신', engName: 'Calf Raise Machine', category: 'legs', categoryKor: '하체', muscleGroup: '비복근, 가자미근 (종아리)', description: '까치발을 들며 단단하고 빈틈 없는 종아리 하트 라인을 완벽하게 빌드업합니다.', animType: 'raise', svgTarget: 'muscle-hamstrings' },
-            { id: 'adduction-machine', name: '어덕션 머신', engName: 'Adduction Machine', category: 'legs', categoryKor: '하체', muscleGroup: '내전근 (허벅지 안쪽)', description: '허벅지를 안쪽으로 넓고 강하게 모아 허벅지 안쪽에 단단한 밀도를 채워 넣습니다.', animType: 'legpress', svgTarget: 'muscle-quads' },
-            { id: 'hip-abduction-machine', name: '힙 어브덕션 머신', engName: 'Hip Abduction Machine', category: 'legs', categoryKor: '하체', muscleGroup: '중둔근, 대둔근 측면', description: '허벅지를 바깥으로 넓게 열어 밀어내며 볼륨감 넘치는 힙라인 아웃라인을 구축합니다.', animType: 'legpress', svgTarget: 'muscle-hamstrings' },
-            { id: 'hip-thrust-machine', name: '힙 쓰러스트 머신', engName: 'Hip Thrust Machine', category: 'legs', categoryKor: '하체', muscleGroup: '대둔근 전체', description: '골반 축을 기구로 단단하게 밀어 올려 엉덩이 근육만을 완벽히 고립하여 엉덩이를 강화시킵니다.', animType: 'squat', svgTarget: 'muscle-hamstrings' },
-            { id: 'dumbbell-bulgarian-split-squat', name: '불가리안 스플릿 스쿼트', engName: 'Bulgarian Split Squat', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴사두근, 대둔근 하부', description: '뒷발을 벤치에 거치하고 단 한 다리로 온 체중과 덤벨 부하를 밀어내 타격합니다.', animType: 'squat', svgTarget: 'muscle-quads' },
+            { id: 'barbell-squat', name: '바벨 스쿼트', engName: 'Barbell Squat', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴사두근, 대둔근, 햄스트링', description: '모든 피트니스의 기초이자 왕도이며, 막대한 하체 동력과 전신 호르몬을 자극합니다.', animType: 'squat', videoId: '4001', svgTarget: 'muscle-quads' },
+            { id: 'lunge', name: '런지', engName: 'Lunge', category: 'legs', categoryKor: '하체', muscleGroup: '대둔근, 대퇴사두근, 중둔근', description: '한 발을 넓게 딛고 앉아 비대칭 밸런스를 개선하며 힙드라이브를 극대화시킵니다.', animType: 'squat', videoId: '4002', svgTarget: 'muscle-quads' },
+            { id: 'leg-press', name: '레그 프레스', engName: 'Leg Press', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴사두근, 둔근', description: '허리에 무리를 최소화하고 고중량을 수직으로 강하게 밀어내 하체를 짓누릅니다.', animType: 'legpress', videoId: '4003', svgTarget: 'muscle-quads' },
+            { id: 'leg-curl', name: '레그 컬', engName: 'Leg Curl', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴이두근 (허벅지 뒤)', description: '하체의 완벽한 전후방 대칭을 이룰 수 있게 허벅지 뒷부분 햄스트링을 깊게 굽힙니다.', animType: 'legcurl', videoId: '4004', svgTarget: 'muscle-hamstrings' },
+            { id: 'v-squat-machine', name: '브이 스쿼트 머신', engName: 'V Squat Machine', category: 'legs', categoryKor: '하체', muscleGroup: '둔근, 대퇴사두근 전체', description: '등과 어깨를 기구에 단단히 고정한 뒤 더 넓은 가동 범위로 깊게 주저앉는 스쿼트 머신입니다.', animType: 'squat', videoId: '4006', svgTarget: 'muscle-quads' },
+            { id: 'leg-extension', name: '레그 익스텐션', engName: 'Leg Extension', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴사두근 (허벅지 앞)', description: '무릎을 가볍게 곧게 펴며 허벅지 앞 갈라지는 데코레이션 근육을 조각해냅니다.', animType: 'legextension', videoId: '4007', svgTarget: 'muscle-quads' },
+            { id: 'hack-squat-machine', name: '핵 스쿼트 머신', engName: 'Hack Squat Machine', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴사두근 외측, 대둔근', description: '사선 궤적으로 고정되어 허리 스트레스를 전혀 주지 않고 하체를 터트려 발달시킵니다.', animType: 'squat', videoId: '4009', svgTarget: 'muscle-quads' },
+            { id: 'calf-raise-machine', name: '카프 레이즈 머신', engName: 'Calf Raise Machine', category: 'legs', categoryKor: '하체', muscleGroup: '비복근, 가자미근 (종아리)', description: '까치발을 들며 단단하고 빈틈 없는 종아리 하트 라인을 완벽하게 빌드업합니다.', animType: 'raise', videoId: '4053', svgTarget: 'muscle-hamstrings' },
+            { id: 'adduction-machine', name: '힙 어덕션 머신', engName: 'Hip Adduction Machine', category: 'legs', categoryKor: '하체', muscleGroup: '내전근 (허벅지 안쪽)', description: '허벅지를 안쪽으로 넓고 강하게 모아 허벅지 안쪽에 단단한 밀도를 채워 넣습니다.', animType: 'legpress', videoId: '4012', svgTarget: 'muscle-quads' },
+            { id: 'hip-abduction-machine', name: '힙 어브덕션 머신', engName: 'Hip Abduction Machine', category: 'legs', categoryKor: '하체', muscleGroup: '중둔근, 대둔근 측면', description: '허벅지를 바깥으로 넓게 열어 밀어내며 볼륨감 넘치는 힙라인 아웃라인을 구축합니다.', animType: 'legpress', videoId: '4013', svgTarget: 'muscle-hamstrings' },
+            { id: 'hip-thrust-machine', name: '힙 쓰러스트 머신', engName: 'Hip Thrust Machine', category: 'legs', categoryKor: '하체', muscleGroup: '대둔근 전체', description: '골반 축을 기구로 단단하게 밀어 올려 엉덩이 근육만을 완벽히 고립하여 엉덩이를 강화시킵니다.', animType: 'squat', videoId: '4039', svgTarget: 'muscle-hamstrings' },
+            { id: 'dumbbell-bulgarian-split-squat', name: '불가리안 스플릿 스쿼트', engName: 'Bulgarian Split Squat', category: 'legs', categoryKor: '하체', muscleGroup: '대퇴사두근, 대둔근 하부', description: '뒷발을 벤치에 거치하고 단 한 다리로 온 체중과 덤벨 부하를 밀어내 타격합니다.', animType: 'squat', videoId: '4024', svgTarget: 'muscle-quads' },
 
-            // 이두 (Biceps) - 5개
-            { id: 'barbell-bicep-curl', name: '바벨 바이셉 컬', engName: 'Barbell Bicep Curl', category: 'biceps', categoryKor: '이두', muscleGroup: '상완이두근', description: '이두근 부피 성장을 주도하는 가장 클래식하고 대표적인 고중량 컬링 동작입니다.', animType: 'curl', svgTarget: 'muscle-biceps' },
-            { id: 'cable-bicep-curl', name: '케이블 바이셉 컬', engName: 'Cable Bicep Curl', category: 'biceps', categoryKor: '이두', muscleGroup: '상완이두근 단두 및 장두', description: '케이블 특유의 장력이 시작 지점부터 최고 수축 지점까지 동일하게 이두에 압력을 줍니다.', animType: 'curl', svgTarget: 'muscle-biceps' },
-            { id: 'dumbbell-preacher-curl', name: '덤벨 프리쳐 컬', engName: 'Dumbbell Preacher Curl', category: 'biceps', categoryKor: '이두', muscleGroup: '상완이두근 하부', description: '겨드랑이 밑 패드에 고정한 채 전완을 수축하여 이두근 아래쪽 봉우리를 채웁니다.', animType: 'curl', svgTarget: 'muscle-biceps' },
-            { id: 'dumbbell-bicep-curl', name: '덤벨 바이셉 컬', engName: 'Dumbbell Bicep Curl', category: 'biceps', categoryKor: '이두', muscleGroup: '상완이두근 장두', description: '덤벨을 올릴 때 손목을 외회전(바깥으로 비틀기)하여 이두 봉우리를 끝까지 수축합니다.', animType: 'curl', svgTarget: 'muscle-biceps' },
-            { id: 'preacher-curl-machine', name: '프리처 컬 머신', engName: 'Preacher Curl Machine', category: 'biceps', categoryKor: '이두', muscleGroup: '상완이두근 전체', description: '완전하게 제한된 궤적에서 부상 없이 오직 이두 자극만 100% 모을 수 있습니다.', animType: 'curl', svgTarget: 'muscle-biceps' },
+            // 이두 (Biceps) - 4개 (덤벨 프리쳐 컬 삭제 보정)
+            { id: 'barbell-bicep-curl', name: '바벨 바이셉 컬', engName: 'Barbell Bicep Curl', category: 'biceps', categoryKor: '이두', muscleGroup: '상완이두근', description: '이두근 부피 성장을 주도하는 가장 클래식하고 대표적인 고중량 컬링 동작입니다.', animType: 'curl', videoId: '7001', svgTarget: 'muscle-biceps' },
+            { id: 'cable-bicep-curl', name: '케이블 바이셉 컬', engName: 'Cable Bicep Curl', category: 'biceps', categoryKor: '이두', muscleGroup: '상완이두근 단두 및 장두', description: '케이블 특유의 장력이 시작 지점부터 최고 수축 지점까지 동일하게 이두에 압력을 줍니다.', animType: 'curl', videoId: '7002', svgTarget: 'muscle-biceps' },
+            { id: 'dumbbell-bicep-curl', name: '덤벨 바이셉 컬', engName: 'Dumbbell Bicep Curl', category: 'biceps', categoryKor: '이두', muscleGroup: '상완이두근 장두', description: '덤벨을 올릴 때 손목을 외회전(바깥으로 비틀기)하여 이두 봉우리를 끝까지 수축합니다.', animType: 'curl', videoId: '7006', svgTarget: 'muscle-biceps' },
+            { id: 'preacher-curl-machine', name: '프리쳐 컬 머신', engName: 'Preacher Curl Machine', category: 'biceps', categoryKor: '이두', muscleGroup: '상완이두근 전체', description: '완전하게 제한된 궤적에서 부상 없이 오직 이두 자극만 100% 모을 수 있습니다.', animType: 'curl', videoId: '7011', svgTarget: 'muscle-biceps' },
 
             // 삼두 (Triceps) - 5개
             { id: 'barbell-tricep-extension', name: '바벨 트라이셉 익스텐션', engName: 'Barbell Tricep Extension', category: 'triceps', categoryKor: '삼두', muscleGroup: '상완삼두근 장두', description: '바를 쥔 채 이마 혹은 머리 뒤로 팔을 넘겼다가 곧게 펴내며 삼두를 깊숙이 압박합니다.', animType: 'pushdown', svgTarget: 'muscle-triceps' },
             { id: 'cable-tricep-pushdown', name: '케이블 트라이셉 푸쉬다운', engName: 'Cable Tricep Pushdown', category: 'triceps', categoryKor: '삼두', muscleGroup: '상완삼두근 외측두', description: '케이블을 아래로 단단하게 밀쳐 펴 누르며 팔 바깥쪽에 단단한 말굽 라인을 조각합니다.', animType: 'pushdown', svgTarget: 'muscle-triceps' },
             { id: 'dumbbell-kickback', name: '덤벨 킥백', engName: 'Dumbbell Kickback', category: 'triceps', categoryKor: '삼두', muscleGroup: '상완삼두근 내측두', description: '상체를 숙인 상태에서 팔꿈치를 고정한 채 뒤로 덤벨을 곧게 뻗어 쥐어짜는 종결 훈련입니다.', animType: 'kickback', svgTarget: 'muscle-triceps' },
             { id: 'dumbbell-tricep-extension', name: '덤벨 트라이셉 익스텐션', engName: 'Dumbbell Tricep Extension', category: 'triceps', categoryKor: '삼두', muscleGroup: '상완삼두근 장두', description: '양 손으로 무거운 덤벨 하나를 쥐고 머리 뒤로 가동 범위를 끝까지 이완하며 수축합니다.', animType: 'pushdown', svgTarget: 'muscle-triceps' },
-            { id: 'lying-barbell-tricep-extension', name: '라잉 바벨 트라이셉 익스텐션', engName: 'Lying Barbell Tricep Extension', category: 'triceps', categoryKor: '삼두', muscleGroup: '상완삼두근', description: '벤치에 평평하게 누운 채 이마 방향으로 바를 제어해 내렸다 위로 수직 추진합니다.', animType: 'pushdown', svgTarget: 'muscle-triceps' },
+            { id: 'lying-barbell-tricep-extension', name: '라잉 바벨 트라이셉 익스텐션', engName: 'Lying Barbell Tricep Extension', category: 'triceps', categoryKor: '삼두', muscleGroup: '상완삼두근', description: '벤치에 평평하게 누운 채 이마 방향으로 바를 제어해 내렸다 위로 수직 추진합니다.', animType: 'pushdown', videoId: '6010', svgTarget: 'muscle-triceps' },
 
             // 전완근 (Forearms) - 3개
-            { id: 'dumbbell-hammer-curl', name: '덤벨 해머컬', engName: 'Dumbbell Hammer Curl', category: 'forearms', categoryKor: '전완근', muscleGroup: '상완요골근, 상완이두근 외측', description: '망치를 쥐듯 세로로 잡고 컬링하여 팔의 전반적인 두께와 거친 전완선을 만듭니다.', animType: 'curl', svgTarget: 'muscle-forearms' },
-            { id: 'cable-hammer-curl', name: 'Cable Hammer Curl', category: 'forearms', categoryKor: '전완근', muscleGroup: '상완요골근, 전완 신전근', description: '로프 케이블을 쥔 채 세로로 당겨 올려 전완과 이두근 경계면을 강력하게 타격합니다.', animType: 'curl', svgTarget: 'muscle-forearms' },
-            { id: 'barbell-reverse-curl', name: '바벨 리버스 컬', engName: 'Barbell Reverse Curl', category: 'forearms', categoryKor: '전완근', muscleGroup: '전완 굴곡근, 상완근', description: '바벨을 오버그립(손가락을 아래로)으로 쥔 채 들어 올려 손목 주변부와 전완을 자극합니다.', animType: 'curl', svgTarget: 'muscle-forearms' },
+            { id: 'dumbbell-hammer-curl', name: '덤벨 해머컬', engName: 'Dumbbell Hammer Curl', category: 'forearms', categoryKor: '전완근', muscleGroup: '상완요골근, 상완이두근 외측', description: '망치를 쥐듯 세로로 잡고 컬링하여 팔의 전반적인 두께와 거친 전완선을 만듭니다.', animType: 'curl', videoId: '7009', svgTarget: 'muscle-forearms' },
+            { id: 'cable-hammer-curl', name: 'Cable Hammer Curl', category: 'forearms', categoryKor: '전완근', muscleGroup: '상완요골근, 전완 신전근', description: '로프 케이블을 쥔 채 세로로 당겨 올려 전완과 이두근 경계면을 강력하게 타격합니다.', animType: 'curl', videoId: '7012', svgTarget: 'muscle-forearms' },
+            { id: 'barbell-reverse-curl', name: '바벨 리버스 컬', engName: 'Barbell Reverse Curl', category: 'forearms', categoryKor: '전완근', muscleGroup: '전완 굴곡근, 상완근', description: '바벨을 오버그립(손가락을 아래로)으로 쥔 채 들어 올려 손목 주변부와 전완을 자극합니다.', animType: 'curl', videoId: '7016', svgTarget: 'muscle-forearms' },
 
             // 복근 (Abs) - 4개
-            { id: 'hanging-leg-raise', name: '행잉 레그 레이즈', engName: 'Hanging Leg Raise', category: 'abs', categoryKor: '복근', muscleGroup: '복직근 하부 (하복부)', description: '철봉에 매달려 골반과 다리 힘으로 하복부를 완전하게 둥글게 밀어 올립니다.', animType: 'legraise', svgTarget: 'muscle-abs' },
-            { id: 'crunch', name: '크런치', engName: 'Crunch', category: 'abs', categoryKor: '복근', muscleGroup: '복직근 상부 (상복부)', description: '누워 허리가 뜨지 않게 유지하며 흉골을 둥글게 말아 쥐어짜듯 상복부를 수축시킵니다.', animType: 'crunch', svgTarget: 'muscle-abs' },
-            { id: 'cable-crunch', name: '케이블 크런치', engName: 'Cable Crunch', category: 'abs', categoryKor: '복근', muscleGroup: '복직근 전체', description: '무릎을 꿇고 케이블 중량을 어깨에 걸친 채 상체를 복근만으로 둥글게 굽혀 저항합니다.', animType: 'crunch', svgTarget: 'muscle-abs' },
-            { id: 'plank', name: '플랭크', engName: 'Plank', category: 'abs', categoryKor: '복근', muscleGroup: '코어 전체, 복사근', description: '일정한 일직선을 유지해 등, 복부, 엉덩이를 포함한 전신 코어 지구력을 단련합니다.', animType: 'plank', svgTarget: 'muscle-abs' },
+            { id: 'hanging-leg-raise', name: '행잉 레그 레이즈', engName: 'Hanging Leg Raise', category: 'abs', categoryKor: '복근', muscleGroup: '복직근 하부 (하복부)', description: '철봉에 매달려 골반과 다리 힘으로 하복부를 완전하게 둥글게 밀어 올립니다.', animType: 'legraise', videoId: '5005', svgTarget: 'muscle-abs' },
+            { id: 'crunch', name: '크런치', engName: 'Crunch', category: 'abs', categoryKor: '복근', muscleGroup: '복직근 상부 (상복부)', description: '누워 허리가 뜨지 않게 유지하며 흉골을 둥글게 말아 쥐어짜듯 상복부를 수축시킵니다.', animType: 'crunch', videoId: '5002', svgTarget: 'muscle-abs' },
+            { id: 'cable-crunch', name: '케이블 크런치', engName: 'Cable Crunch', category: 'abs', categoryKor: '복근', muscleGroup: '복직근 전체', description: '무릎을 꿇고 케이블 중량을 어깨에 걸친 채 상체를 복근만으로 둥글게 굽혀 저항합니다.', animType: 'crunch', videoId: '5003', svgTarget: 'muscle-abs' },
+            { id: 'plank', name: '플랭크', engName: 'Plank', category: 'abs', categoryKor: '복근', muscleGroup: '코어 전체, 복사근', description: '일정한 일직선을 유지해 등, 복부, 엉덩이를 포함한 전신 코어 지구력을 단련합니다.', animType: 'plank', videoId: '5009', svgTarget: 'muscle-abs' },
 
             // 유산소 (Cardio) - 3개
-            { id: 'cycle', name: '싸이클', engName: 'Cycle', category: 'cardio', categoryKor: '유산소', muscleGroup: '대퇴사두근, 전신 심폐', description: '무릎 충격 없이 페달을 밟으며 고강도의 유산소 대사 및 체지방 연소를 촉진합니다.', animType: 'cardio-cycle', svgTarget: 'muscle-quads' },
-            { id: 'treadmill', name: '러닝머신', engName: 'Treadmill', category: 'cardio', categoryKor: '유산소', muscleGroup: '하지 근육군, 심폐지구력', description: '정해진 페이스에 맞춰 걷거나 뛰며 가장 대중적으로 심폐와 체지방을 연소합니다.', animType: 'cardio-run', svgTarget: 'muscle-hamstrings' },
-            { id: 'stair-climber', name: '천국의 계단', engName: 'Stair Climber', category: 'cardio', categoryKor: '유산소', muscleGroup: '대둔근, 대퇴사두근, 대사 칼로리', description: '끊임없이 나타나는 계단을 오르며 하체 힙업과 동시에 지옥 같은 칼로리를 소비합니다.', animType: 'cardio-stairs', svgTarget: 'muscle-quads' }
+            { id: 'cycle', name: '싸이클', engName: 'Cycle', category: 'cardio', categoryKor: '유산소', muscleGroup: '대퇴사두근, 전신 심폐', description: '무릎 충격 없이 페달을 밟으며 고강도의 유산소 대사 및 체지방 연소를 촉진합니다.', animType: 'cardio-cycle', videoId: '9001', svgTarget: 'muscle-quads' },
+            { id: 'treadmill', name: '러닝머신', engName: 'Treadmill', category: 'cardio', categoryKor: '유산소', muscleGroup: '하지 근육군, 심폐지구력', description: '정해진 페이스에 맞춰 걷거나 뛰며 가장 대중적으로 심폐와 체지방을 연소합니다.', animType: 'cardio-run', videoId: '9003', svgTarget: 'muscle-hamstrings' },
+            { id: 'stair-climber', name: '천국의 계단', engName: 'Stair Climber', category: 'cardio', categoryKor: '유산소', muscleGroup: '대둔근, 대퇴사두근, 대사 칼로리', description: '끊임없이 나타나는 계단을 오르며 하체 힙업과 동시에 지옥 같은 칼로리를 소비합니다.', animType: 'cardio-stairs', videoId: '9011', svgTarget: 'muscle-quads' }
         ];
 
         /* 글로벌 상태 제어 */
@@ -535,7 +530,6 @@
         let selectedDateKey = "2026-07-12"; 
         let userRoutines = {}; 
 
-        /* 영속성 로컬스토리지 연동 및 초기 데이터 복구 */
         function initStorage() {
             const saved = localStorage.getItem('user_fitness_routines_planfit_v2');
             if (saved) {
@@ -559,7 +553,9 @@
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
-            document.getElementById('toast-message').innerText = msg;
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+            toastMsg.innerText = msg;
             toast.style.opacity = '1';
             toast.style.transform = 'translateY(0)';
             
@@ -592,11 +588,19 @@
             renderWorkoutList();
         }
 
+        // 안전한 텍스트 렌더링 헬퍼 함수 (Null Pointer 에러 원천 차단)
+        function setText(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text;
+        }
+
         function renderWorkoutList() {
             const container = document.getElementById('workout-list');
+            if (!container) return;
             container.innerHTML = '';
 
-            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            const searchInput = document.getElementById('search-input');
+            const searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
             let filtered = WORKOUT_DATABASE;
 
@@ -673,21 +677,73 @@
             activeWorkout = item;
             renderWorkoutList();
 
-            // 디스크립션 및 타이틀 교체
-            document.getElementById('motion-title').innerText = item.name;
-            document.getElementById('motion-eng').innerText = item.engName;
-            document.getElementById('motion-part-badge').innerText = item.categoryKor;
-            document.getElementById('workout-description').innerText = item.description;
-            document.getElementById('target-muscle-name').innerText = item.muscleGroup;
+            // 디스크립션 및 타이틀 안전하게 교체
+            setText('motion-title', item.name);
+            setText('motion-eng', item.engName);
+            setText('motion-part-badge', item.categoryKor);
+            setText('workout-description', item.description);
+            setText('target-muscle-name', item.muscleGroup);
 
             // 🟢 인체 자극 포인트 맵 하이라이트 트리거
             highlightAnatomySVG(item.category);
+
+            // 비디오 및 캔버스 전환
+            const canvasEl = document.getElementById('motionCanvas');
+            const videoEl = document.getElementById('motionVideo');
+            const dragBadge = document.getElementById('drag-hint-badge');
+            const engineText = document.getElementById('rendering-engine-text');
+
+            // 리셋 기본 상태
+            if (canvasEl) canvasEl.classList.add('hidden');
+            if (videoEl) {
+                videoEl.classList.add('hidden');
+                videoEl.pause();
+            }
+
+            // 비디오 URL 조합 (Planfit CDN 서버)
+            const videoId = item.videoId || '2001';
+            const videoUrl = `https://d2m0n84d5tgmh1.cloudfront.net/training-videos-watermarked/${videoId}.mp4`;
+
+            if (videoEl) {
+                videoEl.src = videoUrl;
+                
+                // 에러 발생 시 즉각 캔버스 드로잉 엔진으로 백업
+                videoEl.onerror = function() {
+                    activateCanvasFallback(canvasEl, dragBadge, engineText);
+                };
+
+                // 비디오 재생 시도
+                const playPromise = videoEl.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        // 성공적으로 재생됨 -> 비디오 노출
+                        videoEl.classList.remove('hidden');
+                        if (dragBadge) dragBadge.classList.add('pointer-events-none');
+                        if (engineText) {
+                            engineText.innerHTML = `<i class="fa-solid fa-circle-play text-brandAccent animate-pulse"></i> <span>플랜핏 리얼 3D 비디오 가이드 재생 중</span>`;
+                        }
+                    }).catch(error => {
+                        // 정책 차단 혹은 미지원 파일인 경우 -> 3D 캔버스 실행
+                        console.warn("비디오 자동 재생이 제한되어 자체 3D 가이드를 켭니다.", error);
+                        activateCanvasFallback(canvasEl, dragBadge, engineText);
+                    });
+                }
+            } else {
+                activateCanvasFallback(canvasEl, dragBadge, engineText);
+            }
 
             // 3D 캔버스 위상 원점 초기화
             resetAnimationTime();
         }
 
-        /* SVG 정교한 근육 타겟 하이라이트 로직 */
+        function activateCanvasFallback(canvasEl, dragBadge, engineText) {
+            if (canvasEl) canvasEl.classList.remove('hidden');
+            if (dragBadge) dragBadge.classList.remove('pointer-events-none');
+            if (engineText) {
+                engineText.innerHTML = `<i class="fa-solid fa-cube text-brandAccent animate-spin"></i> <span>3D 볼륨 근육 셰이더 연동 중</span>`;
+            }
+        }
+
         function highlightAnatomySVG(category) {
             const muscleIds = ['muscle-pecs', 'muscle-lats', 'muscle-deltoids', 'muscle-deltoids-back', 'muscle-biceps', 'muscle-triceps', 'muscle-forearms', 'muscle-abs', 'muscle-quads', 'muscle-hamstrings'];
             
@@ -730,493 +786,334 @@
     </script>
 
     <script>
-        /* ==========================================================================
-           4. 고품질 3D식 볼륨 그래픽 렌더러 (HTML5 Canvas 3D Engine)
-           - 마우스 드래그 및 모바일 터치를 통해 3D 카메라 궤적 360° 실시간 컨트롤 지원
-           - 해부학적 3D 바디 깊이 정렬 알고리즘(Painter's Algorithm) 적용으로 입체감 보장
-           ========================================================================== */
         const canvas = document.getElementById('motionCanvas');
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas ? canvas.getContext('2d') : null;
         let animFrameId;
         let animTime = 0;
 
-        // 드래그 회전 카메라 물리량
-        let cameraRotY = 0.5;   // 기본 수평 회전
-        let cameraRotX = -0.1;  // 기본 수직 틸트
-        let isDragging = false;
-        let lastMouseX = 0;
-        let lastMouseY = 0;
-
         function resizeCanvas() {
+            if (!canvas) return;
             const rect = canvas.parentElement.getBoundingClientRect();
             canvas.width = rect.width * window.devicePixelRatio;
             canvas.height = rect.height * window.devicePixelRatio;
-            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            if (ctx) ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
         }
 
         window.addEventListener('resize', resizeCanvas);
-
-        // 3D 궤적 입체 제어 바인딩
-        canvas.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            lastMouseX = e.clientX;
-            lastMouseY = e.clientY;
-        });
-
-        window.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            const deltaX = e.clientX - lastMouseX;
-            const deltaY = e.clientY - lastMouseY;
-            cameraRotY += deltaX * 0.012;
-            cameraRotX += deltaY * 0.012;
-            // 90도 임계 수직 틸트 오버플로우 방지
-            cameraRotX = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, cameraRotX));
-            lastMouseX = e.clientX;
-            lastMouseY = e.clientY;
-        });
-
-        window.addEventListener('mouseup', () => { isDragging = false; });
-        canvas.addEventListener('mouseleave', () => { isDragging = false; });
-
-        // 모바일 터치 장치 3D 컨트롤
-        canvas.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 1) {
-                isDragging = true;
-                lastMouseX = e.touches[0].clientX;
-                lastMouseY = e.touches[0].clientY;
-            }
-        }, { passive: true });
-
-        canvas.addEventListener('touchmove', (e) => {
-            if (!isDragging || e.touches.length !== 1) return;
-            const deltaX = e.touches[0].clientX - lastMouseX;
-            const deltaY = e.touches[0].clientY - lastMouseY;
-            cameraRotY += deltaX * 0.012;
-            cameraRotX += deltaY * 0.012;
-            cameraRotX = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, cameraRotX));
-            lastMouseX = e.touches[0].clientX;
-            lastMouseY = e.touches[0].clientY;
-        }, { passive: true });
-
-        canvas.addEventListener('touchend', () => { isDragging = false; });
 
         function resetAnimationTime() {
             animTime = 0;
         }
 
-        /* 3D 좌표 변환 투영 엔진 */
-        function project3D(x, y, z) {
-            const w = canvas.width / window.devicePixelRatio;
-            const h = canvas.height / window.devicePixelRatio;
-
-            // Y축 회전 (수평)
-            let x1 = x * Math.cos(cameraRotY) - z * Math.sin(cameraRotY);
-            let z1 = x * Math.sin(cameraRotY) + z * Math.cos(cameraRotY);
-
-            // X축 회전 (수직)
-            let y2 = y * Math.cos(cameraRotX) - z1 * Math.sin(cameraRotX);
-            let z2 = y * Math.sin(cameraRotX) + z1 * Math.cos(cameraRotX);
-
-            // 원근감 렌더링 배율 (Perspective Projection)
-            const fov = 280;
-            const scale = fov / (fov + z2);
-            
-            return {
-                x: w / 2 + x1 * scale,
-                y: h / 2 + y2 * scale,
-                z: z2, // 정밀도 솔팅용 깊이 정보 반환
-                scale: scale
-            };
+        // 입체적인 3D 스타일 볼륨 바디 셰이딩 드로잉
+        function draw3DPart(x, y, radius, colorStart = '#44444a', colorEnd = '#222226') {
+            if (!ctx) return;
+            const gradient = ctx.createRadialGradient(x - radius * 0.3, y - radius * 0.3, radius * 0.1, x, y, radius);
+            gradient.addColorStop(0, colorStart);
+            gradient.addColorStop(1, colorEnd);
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.shadowColor = 'rgba(0,0,0,0.5)';
+            ctx.shadowBlur = 8;
+            ctx.shadowOffsetX = 2;
+            ctx.shadowOffsetY = 4;
+            ctx.fill();
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
         }
 
-        /* 입체 볼륨 근육 캡슐 드로잉 장치 */
-        function draw3DMuscularPart(x1, y1, z1, x2, y2, z2, radius, categoryMatch = false) {
-            const p1 = project3D(x1, y1, z1);
-            const p2 = project3D(x2, y2, z2);
-
-            const dx = p2.x - p1.x;
-            const dy = p2.y - p1.y;
-            const len = Math.sqrt(dx * dx + dy * dy);
-            
-            if (len === 0) return { z: (p1.z + p2.z)/2, render: () => {} };
-
-            const ux = dx / len;
-            const uy = dy / len;
-            const nx = -uy;
+        function draw3DMuscularBone(x1, y1, x2, y2, width, isActive = false) {
+            if (!ctx) return;
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const length = Math.sqrt(dx * dx + dy * dy);
+            if (length === 0) return;
+            const ux = dx / length;
+            const pointerY = ux;
+            const nx = -pointerY;
             const ny = ux;
 
-            const r1 = radius * p1.scale;
-            const r2 = radius * p2.scale;
+            const gradient = ctx.createLinearGradient(x1 - nx * width, y1 - ny * width, x1 + nx * width, y1 + ny * width);
+            if (isActive) {
+                gradient.addColorStop(0, '#00ff88');
+                gradient.addColorStop(0.3, '#00E676');
+                gradient.addColorStop(1, '#006633');
+            } else {
+                gradient.addColorStop(0, '#55555d');
+                gradient.addColorStop(0.4, '#3e3e44');
+                gradient.addColorStop(1, '#1b1b1e');
+            }
 
-            const renderFunc = () => {
-                const grad = ctx.createLinearGradient(
-                    p1.x - nx * r1, p1.y - ny * r1, 
-                    p1.x + nx * r1, p1.y + ny * r1
-                );
-
-                if (categoryMatch) {
-                    // 타겟 자극 근육 네온 그린 3D 셰이딩 광원 처리
-                    grad.addColorStop(0, '#00ff88');
-                    grad.addColorStop(0.3, '#00E676');
-                    grad.addColorStop(0.7, '#00B359');
-                    grad.addColorStop(1, '#004d26');
-                } else {
-                    // 고정 근육 회색/차콜 물리 셰이딩 그라데이션
-                    grad.addColorStop(0, '#4e4e56');
-                    grad.addColorStop(0.3, '#333339');
-                    grad.addColorStop(0.8, '#1e1e24');
-                    grad.addColorStop(1, '#111114');
-                }
-
-                ctx.beginPath();
-                ctx.moveTo(p1.x - nx * r1, p1.y - ny * r1);
-                ctx.lineTo(p2.x - nx * r2, p2.y - ny * r2);
-                ctx.arc(p2.x, p2.y, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
-                ctx.lineTo(p1.x + nx * r1, p1.y + ny * r1);
-                ctx.arc(p1.x, p1.y, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
-                ctx.closePath();
-
-                ctx.fillStyle = grad;
-                ctx.shadowColor = categoryMatch ? 'rgba(0, 230, 118, 0.45)' : 'rgba(0,0,0,0.4)';
-                ctx.shadowBlur = categoryMatch ? 18 : 6;
-                ctx.fill();
-                ctx.shadowBlur = 0;
-            };
-
-            return {
-                z: (p1.z + p2.z) / 2, // 깊이 값 산출
-                render: renderFunc
-            };
+            ctx.beginPath();
+            ctx.moveTo(x1 - nx * width, y1 - ny * width);
+            ctx.lineTo(x2 - nx * width * 0.8, y2 - ny * width * 0.8);
+            ctx.lineTo(x2 + nx * width * 0.8, y2 + ny * width * 0.8);
+            ctx.lineTo(x1 + nx * width, y1 + ny * width);
+            ctx.closePath();
+            
+            ctx.fillStyle = gradient;
+            ctx.shadowColor = isActive ? 'rgba(0, 230, 118, 0.4)' : 'rgba(0,0,0,0.3)';
+            ctx.shadowBlur = isActive ? 12 : 5;
+            ctx.fill();
+            ctx.shadowBlur = 0;
         }
 
-        /* 3D 관절 구체 렌더링 */
-        function draw3DJointSphere(x, y, z, radius, glow = false) {
-            const p = project3D(x, y, z);
-            const r = radius * p.scale;
-
-            return {
-                z: p.z,
-                render: () => {
-                    const grad = ctx.createRadialGradient(
-                        p.x - r * 0.2, p.y - r * 0.2, r * 0.05,
-                        p.x, p.y, r
-                    );
-
-                    if (glow) {
-                        grad.addColorStop(0, '#a3ffc7');
-                        grad.addColorStop(0.2, '#00E676');
-                        grad.addColorStop(1, '#003314');
-                    } else {
-                        grad.addColorStop(0, '#585860');
-                        grad.addColorStop(0.4, '#2d2d33');
-                        grad.addColorStop(1, '#0e0e11');
-                    }
-
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-                    ctx.fillStyle = grad;
-                    ctx.shadowColor = glow ? 'rgba(0,230,118,0.5)' : 'rgba(0,0,0,0.5)';
-                    ctx.shadowBlur = glow ? 20 : 6;
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
-                }
-            };
-        }
-
-        /* 실시간 3D 피규어 동작 루프 */
         function playMotionEngine() {
+            if (!ctx || !canvas) return;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             
             const w = canvas.width / window.devicePixelRatio;
             const h = canvas.height / window.devicePixelRatio;
+            const centerX = w / 2;
+            const centerY = h / 2;
 
             animTime += 0.045;
-            const cycle = Math.sin(animTime); // -1 ~ 1
-            const hinge = (cycle + 1) / 2;    // 0 ~ 1 수축계수
+            const cycle = Math.sin(animTime);
             const activeType = activeWorkout.animType;
             const category = activeWorkout.category;
 
-            // 3D 공간 격자 그리드 및 그림자 바닥판 가공
-            ctx.strokeStyle = '#141418';
+            // 배경에 잔잔한 그리드 레이아웃
+            ctx.strokeStyle = '#16161a';
             ctx.lineWidth = 1;
-            for (let i = -100; i <= 100; i += 20) {
-                const pStart = project3D(i, 80, -100);
-                const pEnd = project3D(i, 80, 100);
-                ctx.beginPath(); ctx.moveTo(pStart.x, pStart.y); ctx.lineTo(pEnd.x, pEnd.y); ctx.stroke();
+            for (let i = 0; i < w; i += 30) {
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
             }
-            for (let j = -100; j <= 100; j += 20) {
-                const pStart = project3D(-100, 80, j);
-                const pEnd = project3D(100, 80, j);
-                ctx.beginPath(); ctx.moveTo(pStart.x, pStart.y); ctx.lineTo(pEnd.x, pEnd.y); ctx.stroke();
+            for (let j = 0; j < h; j += 30) {
+                ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
             }
 
-            // 회화 솔팅용 버퍼 대기열 (Painter's Algorithm)
-            const sceneList = [];
-
-            // 기본 3D 좌표 변수 세팅
-            let head = { x: 0, y: -62, z: 0 };
-            let neck = { x: 0, y: -48, z: 0 };
-            let spine = { x: 0, y: -15, z: 0 };
-            let hip = { x: 0, y: 15, z: 0 };
-
-            let lShoulder = { x: -22, y: -45, z: 0 };
-            let rShoulder = { x: 22, y: -45, z: 0 };
-            let lElbow = { x: -24, y: -20, z: 8 };
-            let rElbow = { x: 24, y: -20, z: 8 };
-            let lHand = { x: -22, y: 5, z: 12 };
-            let rHand = { x: 22, y: 5, z: 12 };
-
-            let lThigh = { x: -11, y: 18, z: 0 };
-            let rThigh = { x: 11, y: 18, z: 0 };
-            let lKnee = { x: -12, y: 45, z: 5 };
-            let rKnee = { x: 12, y: 45, z: 5 };
-            let lFoot = { x: -12, y: 75, z: 2 };
-            let rFoot = { x: 12, y: 75, z: 2 };
-
-            let equipType = 'none';
-            let barLeft = { x: -50, y: 0, z: 12 };
-            let barRight = { x: 50, y: 0, z: 12 };
-
-            /* 역학 동작에 따른 3D 뼈대 변위 연산 모듈 */
             if (activeType === 'deadlift') {
-                const bend = hinge * 0.85; // 0 ~ 0.85 라디안 숙임
-                hip.y = 15 + bend * 12;
-                hip.z = -bend * 10;
-                
-                neck.y = hip.y - 35 * Math.cos(bend);
-                neck.z = hip.z - 35 * Math.sin(bend);
-                head.y = neck.y - 12;
-                head.z = neck.z + 2;
+                const hipAngle = 0.5 + (cycle + 1) * 0.4; 
+                const trunkX = centerX - 10;
+                const trunkY = centerY + 20;
 
-                lShoulder.y = neck.y; lShoulder.z = neck.z;
-                rShoulder.y = neck.y; rShoulder.z = neck.z;
+                const headX = trunkX - Math.cos(hipAngle) * 45;
+                const headY = trunkY - Math.sin(hipAngle) * 45;
 
-                lKnee.y = 45 + bend * 10; lKnee.z = 15;
-                rKnee.y = 45 + bend * 10; rKnee.z = 15;
+                const kneeX = centerX + 15;
+                const kneeY = centerY + 50;
+                const footX = centerX + 10;
+                const footY = centerY + 80;
 
-                lHand.y = neck.y + 35; lHand.z = neck.z + 10;
-                rHand.y = neck.y + 35; rHand.z = neck.z + 10;
-                lElbow.y = (lShoulder.y + lHand.y)/2; lElbow.z = (lShoulder.z + lHand.z)/2;
-                rElbow.y = (rShoulder.y + rHand.y)/2; rElbow.z = (rShoulder.z + rHand.z)/2;
+                draw3DPart(headX, headY, 14);
+                draw3DMuscularBone(headX, headY, trunkX, trunkY, 12, category === 'back');
+                draw3DPart(trunkX, trunkY, 8);
+                draw3DMuscularBone(trunkX, trunkY, kneeX, kneeY, 9);
+                draw3DMuscularBone(kneeX, kneeY, footX, footY, 7);
 
-                equipType = 'barbell';
-                barLeft = { x: -45, y: lHand.y, z: lHand.z };
-                barRight = { x: 45, y: rHand.y, z: rHand.z };
+                const handX = headX + 10;
+                const handY = headY + 35;
+                draw3DMuscularBone(headX, headY + 5, handX, handY, 5, category === 'back');
+                draw3DMuscularBone(handX - 35, handY, handX + 35, handY, 4);
+                draw3DPart(handX - 35, handY, 14, '#2e2e33', '#111113');
+                draw3DPart(handX + 35, handY, 14, '#2e2e33', '#111113');
 
             } else if (activeType === 'press') {
-                // 가슴 프레스 훈련용 (벤치에 평평하게 누운 3D 변환)
-                cameraRotX += 1.4; // 벤치 관람용 틸트 강제 오버레이
-                
-                let yOffset = -hinge * 22; // 덤벨 바벨 위로 푸쉬
-                neck.y = 20; neck.z = -30;
-                head.y = 20; head.z = -42;
-                hip.y = 20; hip.z = 25;
-                spine.y = 20; spine.z = -5;
+                const pushOffset = (cycle + 1) * 20; 
+                const benchY = centerY + 30;
 
-                lShoulder.y = 15; lShoulder.z = -25;
-                rShoulder.y = 15; rShoulder.z = -25;
+                ctx.fillStyle = '#1c1c24';
+                ctx.fillRect(centerX - 70, benchY, 140, 10);
+                ctx.fillStyle = '#0a0a0d';
+                ctx.fillRect(centerX - 10, benchY, 20, 50);
 
-                lHand.x = -22; lHand.y = -10 + yOffset; lHand.z = -20;
-                rHand.x = 22; rHand.y = -10 + yOffset; rHand.z = -20;
+                const torsoY = centerY - 5;
+                const headX = centerX - 40;
+                const headY = torsoY;
+                const hipsX = centerX + 35;
+                const hipsY = torsoY + 5;
 
-                // 수축 이완에 따른 엘보 벌어짐
-                lElbow.x = -32 + (1 - hinge)*10; lElbow.y = 15; lElbow.z = -23;
-                rElbow.x = 32 - (1 - hinge)*10; rElbow.y = 15; rElbow.z = -23;
+                draw3DPart(headX, headY, 12);
+                draw3DMuscularBone(headX, headY, hipsX, hipsY, 13, category === 'chest');
+                draw3DPart(hipsX, hipsY, 7);
+                draw3DMuscularBone(hipsX, hipsY, hipsX + 15, centerY + 25, 8);
+                draw3DMuscularBone(hipsX + 15, centerY + 25, hipsX + 15, benchY + 10, 6);
 
-                lFoot.y = 55; lFoot.z = 10;
-                rFoot.y = 55; rFoot.z = 10;
+                const shoulderX = headX + 18;
+                const shoulderY = headY + 6;
+                const handX = shoulderX + 2;
+                const handY = shoulderY - 35 + pushOffset;
+                const elbowX = shoulderX - 14 + (cycle + 1) * 4;
+                const elbowY = (shoulderY + handY)/2 + 10;
 
-                equipType = 'barbell';
-                barLeft = { x: -45, y: lHand.y, z: lHand.z };
-                barRight = { x: 45, y: rHand.y, z: rHand.z };
+                draw3DMuscularBone(shoulderX, shoulderY, elbowX, elbowY, 7, category === 'chest');
+                draw3DMuscularBone(elbowX, elbowY, handX, handY, 5, category === 'chest');
+                draw3DPart(handX, handY, 4, '#00E676');
+                draw3DMuscularBone(handX - 40, handY, handX + 40, handY, 3.5);
+                draw3DPart(handX - 40, handY, 15, '#3a3a42', '#1a1a1e');
+                draw3DPart(handX + 40, handY, 15, '#3a3a42', '#1a1a1e');
 
-            } else if (activeType === 'pulldown' || activeType === 'pullup' || activeType === 'row') {
-                // 등 근육 팽창 수축 궤적
-                let pullOffset = hinge * 24;
-                lHand.y = -62 + pullOffset; lHand.z = 12 - pullOffset * 0.2;
-                rHand.y = -62 + pullOffset; rHand.z = 12 - pullOffset * 0.2;
+            } else if (activeType === 'row' || activeType === 'pulldown' || activeType === 'pullup') {
+                const pullVal = (cycle + 1) * 16;
+                const headY = centerY - 35;
+                const torsoY = centerY + 15;
 
-                lElbow.x = -24 - (1 - hinge)*8; lElbow.y = -35 + pullOffset * 0.8; lElbow.z = -12 + (1 - hinge)*12;
-                rElbow.x = 24 + (1 - hinge)*8; rElbow.y = -35 + pullOffset * 0.8; rElbow.z = -12 + (1 - hinge)*12;
+                draw3DPart(centerX, headY - 10, 13);
+                draw3DMuscularBone(centerX, headY, centerX, torsoY, 13, category === 'back');
 
-                equipType = 'barbell';
-                barLeft = { x: -45, y: lHand.y, z: lHand.z };
-                barRight = { x: 45, y: rHand.y, z: rHand.z };
-
-            } else if (activeType === 'overhead-press' || activeType === 'raise') {
-                // 어깨 삼각근 타겟 궤적
-                let up = hinge * 32;
-                lHand.y = -35 - up; lHand.x = -22 - (1 - hinge)*8;
-                rHand.y = -35 - up; rHand.x = 22 + (1 - hinge)*8;
-
-                lElbow.y = -35 - up * 0.5; lElbow.x = -26 - (1 - hinge)*4;
-                rElbow.y = -35 - up * 0.5; rElbow.x = 26 + (1 - hinge)*4;
-
-                equipType = 'dumbbells';
-
-            } else if (activeType === 'squat' || activeType === 'legpress' || activeType === 'legcurl' || activeType === 'legextension') {
-                // 하체 대퇴사두 둔근 궤적
-                let depth = hinge * 30;
-                hip.y = 15 + depth;
-                hip.z = -depth * 0.6;
-                neck.y = -48 + depth * 0.5;
-                head.y = neck.y - 12;
-
-                lKnee.y = 45 + depth * 0.1; lKnee.z = 18 + depth * 0.2;
-                rKnee.y = 45 + depth * 0.1; rKnee.z = 18 + depth * 0.2;
-
-                lHand.y = neck.y + 20; lHand.z = 15;
-                rHand.y = neck.y + 20; rHand.z = 15;
-                lElbow.y = lHand.y; rElbow.y = rHand.y;
-
-                if (activeType === 'squat') {
-                    equipType = 'barbell';
-                    barLeft = { x: -45, y: neck.y + 2, z: neck.z - 8 };
-                    barRight = { x: 45, y: neck.y + 2, z: neck.z - 8 };
+                if (category === 'back') {
+                    ctx.fillStyle = 'rgba(0, 230, 118, 0.2)';
+                    ctx.beginPath();
+                    ctx.ellipse(centerX - 12, centerY - 10, 10 + (16 - pullVal)/2, 20, 0, 0, Math.PI * 2);
+                    ctx.ellipse(centerX + 12, centerY - 10, 10 + (16 - pullVal)/2, 20, 0, 0, Math.PI * 2);
+                    ctx.fill();
                 }
 
+                const shoulderY = headY + 12;
+                const handY = centerY - 50 + pullVal;
+                
+                draw3DMuscularBone(centerX, shoulderY, centerX - 25, handY + 15, 7, category === 'back');
+                draw3DMuscularBone(centerX, shoulderY, centerX + 25, handY + 15, 7, category === 'back');
+                draw3DMuscularBone(centerX - 25, handY + 15, centerX - 30, handY, 5);
+                draw3DMuscularBone(centerX + 25, handY + 15, centerX + 30, handY, 5);
+                draw3DMuscularBone(centerX - 50, handY, centerX + 50, handY, 4);
+
+            } else if (activeType === 'overhead-press' || activeType === 'raise') {
+                const lift = (cycle + 1) * 22;
+                const headY = centerY - 30;
+                const torsoY = centerY + 20;
+
+                draw3DPart(centerX, headY - 10, 13);
+                draw3DMuscularBone(centerX, headY, centerX, torsoY, 12, category === 'shoulders');
+
+                const shY = headY + 12;
+                
+                if (activeType === 'overhead-press') {
+                    const armY = shY - lift;
+                    draw3DMuscularBone(centerX - 14, shY, centerX - 26, (shY + armY)/2, 8, category === 'shoulders');
+                    draw3DMuscularBone(centerX - 26, (shY + armY)/2, centerX - 26, armY, 6);
+                    draw3DMuscularBone(centerX + 14, shY, centerX + 26, (shY + armY)/2, 8, category === 'shoulders');
+                    draw3DMuscularBone(centerX + 26, (shY + armY)/2, centerX + 26, armY, 6);
+
+                    draw3DPart(centerX - 26, armY, 6, '#00E676');
+                    draw3DPart(centerX + 26, armY, 6, '#00E676');
+                    draw3DMuscularBone(centerX - 35, armY, centerX - 17, armY, 5);
+                    draw3DMuscularBone(centerX + 17, armY, centerX + 35, armY, 5);
+                } else {
+                    const theta = - (cycle + 1) * 0.45;
+                    const len = 34;
+                    const handLX = centerX - 12 + Math.cos(Math.PI - theta) * len;
+                    const handLY = shY + Math.sin(Math.PI - theta) * len;
+                    const handRX = centerX + 12 + Math.cos(theta) * len;
+                    const handRY = shY + Math.sin(theta) * len;
+
+                    draw3DMuscularBone(centerX - 12, shY, handLX, handLY, 7, category === 'shoulders');
+                    draw3DMuscularBone(centerX + 12, shY, handRX, handRY, 7, category === 'shoulders');
+                    draw3DPart(handLX, handLY, 6, '#444');
+                    draw3DPart(handRX, handRY, 6, '#444');
+                }
+
+            } else if (activeType === 'squat' || activeType === 'legpress' || activeType === 'legcurl' || activeType === 'legextension') {
+                const squatDepth = 30 + (cycle + 1) * 22; 
+                const trunkY = centerY - 15 + squatDepth;
+                const headY = trunkY - 45;
+                const kneeY = centerY + 45;
+                const footY = centerY + 75;
+
+                draw3DPart(centerX, headY - 10, 14);
+                draw3DMuscularBone(centerX, headY, centerX, trunkY, 13, category === 'legs');
+
+                const kneeLX = centerX - 28 - (cycle * 4);
+                const kneeRX = centerX + 28 + (cycle * 4);
+
+                draw3DMuscularBone(centerX, trunkY, kneeLX, kneeY, 11, category === 'legs');
+                draw3DMuscularBone(centerX, trunkY, kneeRX, kneeY, 11, category === 'legs');
+                draw3DMuscularBone(kneeLX, kneeY, centerX - 22, footY, 8);
+                draw3DMuscularBone(kneeRX, kneeY, centerX + 22, footY, 8);
+                draw3DPart(centerX - 22, footY, 8);
+                draw3DPart(centerX + 22, footY, 8);
+
             } else if (activeType === 'curl') {
-                // 이두 컬 궤적
-                let rot = hinge * 2.2;
-                lHand.y = lElbow.y - 25 * Math.cos(rot);
-                lHand.z = lElbow.z + 25 * Math.sin(rot);
-                rHand.y = rElbow.y - 25 * Math.cos(rot);
-                rHand.z = rElbow.z + 25 * Math.sin(rot);
-                equipType = 'barbell';
-                barLeft = { x: -28, y: lHand.y, z: lHand.z };
-                barRight = { x: 28, y: rHand.y, z: rHand.z };
+                const curlAng = (cycle + 1) * 0.9;
+                const shX = centerX;
+                const shY = centerY - 15;
+                const elX = centerX + 15;
+                const elY = shY + 20;
+
+                const forearmLen = 24;
+                const handX = elX - Math.cos(curlAng) * forearmLen;
+                const handY = elY - Math.sin(curlAng) * forearmLen;
+
+                draw3DPart(shX, shY - 10, 12);
+                draw3DMuscularBone(shX, shY, centerX, centerY + 30, 11);
+                
+                const isBiceps = category === 'biceps' || category === 'forearms';
+                draw3DMuscularBone(shX, shY, elX, elY, 8 + (isBiceps ? (cycle + 1) * 2 : 0), isBiceps);
+                draw3DMuscularBone(elX, elY, handX, handY, 6, category === 'forearms');
+                draw3DPart(handX, handY, 5, '#00E676');
+                draw3DMuscularBone(handX - 10, handY - 5, handX + 10, handY + 5, 5);
 
             } else if (activeType === 'pushdown' || activeType === 'kickback') {
-                // 삼두 익스텐션 궤적
-                let rot = (1 - hinge) * 2.0;
-                lHand.y = lElbow.y + 25 * Math.cos(rot);
-                lHand.z = lElbow.z + 25 * Math.sin(rot);
-                rHand.y = rElbow.y + 25 * Math.cos(rot);
-                rHand.z = rElbow.z + 25 * Math.sin(rot);
+                const extAng = Math.PI/4 + (cycle + 1) * 0.65;
+                const shX = centerX;
+                const shY = centerY - 15;
+                const elX = centerX + 16;
+                const elY = shY + 22;
+
+                const forearmLen = 22;
+                const handX = elX + Math.sin(extAng) * forearmLen;
+                const handY = elY + Math.cos(extAng) * forearmLen;
+
+                draw3DPart(shX, shY - 10, 12);
+                draw3DMuscularBone(shX, shY, centerX, centerY + 30, 11);
+                draw3DMuscularBone(shX, shY, elX, elY, 8, category === 'triceps');
+                draw3DMuscularBone(elX, elY, handX, handY, 6, category === 'triceps');
+                draw3DPart(handX, handY, 5, '#00E676');
 
             } else if (activeType === 'crunch' || activeType === 'legraise' || activeType === 'plank') {
-                // 코어 수축 복직근 궤적
-                cameraRotX += 1.3;
-                let cur = hinge * 15;
-                neck.y = cur; neck.z = -30 + cur;
-                head.y = cur; head.z = -42 + cur;
+                const floorY = centerY + 30;
+                ctx.fillStyle = '#22222a';
+                ctx.fillRect(centerX - 60, floorY, 120, 4);
+
+                const hipX = centerX + 15;
+                const hipY = floorY - 6;
+                
+                const factor = activeType === 'crunch' ? (cycle + 1) * 12 : 0;
+                const spineX = centerX - 12 + factor/2;
+                const spineY = floorY - 18 - factor/3;
+                const headX = spineX - 18;
+                const headY = spineY - 12;
+
+                draw3DPart(headX, headY, 12);
+                draw3DMuscularBone(headX, headY, spineX, spineY, 11, category === 'abs');
+                draw3DMuscularBone(spineX, spineY, hipX, hipY, 11, category === 'abs');
 
             } else if (activeType.startsWith('cardio')) {
-                // 유산소 교차 달리기 스트라이드
-                let cycleAlt = Math.cos(animTime);
-                lKnee.y = 45 + cycle * 12; lKnee.z = 8 + cycle * 10;
-                rKnee.y = 45 + cycleAlt * 12; rKnee.z = 8 + cycleAlt * 10;
-                lFoot.y = 75 + cycle * 8;
-                rFoot.y = 75 + cycleAlt * 8;
+                const bikePedal = animTime * 1.5;
+                const foot1Y = centerY + 30 + Math.sin(bikePedal) * 15;
+                const foot2Y = centerY + 30 - Math.sin(bikePedal) * 15;
+
+                draw3DPart(centerX, centerY - 20, 13);
+                draw3DMuscularBone(centerX, centerY - 10, centerX, centerY + 20, 11);
+                draw3DMuscularBone(centerX, centerY + 20, centerX - 15, foot1Y, 8, true);
+                draw3DMuscularBone(centerX, centerY + 20, centerX + 15, foot2Y, 8, true);
+                draw3DPart(centerX - 15, foot1Y, 5);
+                draw3DPart(centerX + 15, foot2Y, 5);
             }
-
-            /* 3D 씬 드로잉 목록 조립 */
-            // 1. 관절 구체 구획
-            sceneList.push(draw3DJointSphere(head.x, head.y, head.z, 11)); // 머리
-            sceneList.push(draw3DJointSphere(neck.x, neck.y, neck.z, 5.5)); // 목
-            sceneList.push(draw3DJointSphere(hip.x, hip.y, hip.z, 8.5, category === 'legs')); // 골반
-
-            // 2. 가슴 (대흉근 3D 셰이더)
-            sceneList.push(draw3DMuscularPart(lShoulder.x, lShoulder.y, lShoulder.z, rShoulder.x, rShoulder.y, rShoulder.z, 10, category === 'chest'));
-            
-            // 3. 척추 및 등판 (광배근 3D 셰이더)
-            sceneList.push(draw3DMuscularPart(neck.x, neck.y, neck.z, spine.x, spine.y, spine.z, 11, category === 'back'));
-            sceneList.push(draw3DMuscularPart(spine.x, spine.y, spine.z, hip.x, hip.y, hip.z, 9, category === 'back'));
-
-            // 4. 어깨 및 상하 완 (삼각근, 이두, 삼두, 전완)
-            sceneList.push(draw3DMuscularPart(lShoulder.x, lShoulder.y, lShoulder.z, lElbow.x, lElbow.y, lElbow.z, 7, category === 'shoulders' || (category === 'biceps' && activeType === 'curl') || (category === 'triceps' && (activeType === 'pushdown' || activeType === 'kickback'))));
-            sceneList.push(draw3DMuscularPart(rShoulder.x, rShoulder.y, rShoulder.z, rElbow.x, rElbow.y, rElbow.z, 7, category === 'shoulders' || (category === 'biceps' && activeType === 'curl') || (category === 'triceps' && (activeType === 'pushdown' || activeType === 'kickback'))));
-            sceneList.push(draw3DMuscularPart(lElbow.x, lElbow.y, lElbow.z, lHand.x, lHand.y, lHand.z, 5.5, category === 'forearms'));
-            sceneList.push(draw3DMuscularPart(rElbow.x, rElbow.y, rElbow.z, rHand.x, rHand.y, rHand.z, 5.5, category === 'forearms'));
-
-            // 5. 하체 허벅지 및 종아리 (대퇴사두, 햄스트링)
-            sceneList.push(draw3DMuscularPart(lThigh.x, lThigh.y, lThigh.z, lKnee.x, lKnee.y, lKnee.z, 9.5, category === 'legs'));
-            sceneList.push(draw3DMuscularPart(rThigh.x, rThigh.y, rThigh.z, rKnee.x, rKnee.y, rKnee.z, 9.5, category === 'legs'));
-            sceneList.push(draw3DMuscularPart(lKnee.x, lKnee.y, lKnee.z, lFoot.x, lFoot.y, lFoot.z, 7, category === 'legs' || category === 'cardio'));
-            sceneList.push(draw3DMuscularPart(rKnee.x, rKnee.y, rKnee.z, rFoot.x, rFoot.y, rFoot.z, 7, category === 'legs' || category === 'cardio'));
-
-            // 6. 중량 기구 및 물리 장비 드로잉
-            if (equipType === 'barbell') {
-                const barP1 = project3D(barLeft.x, barLeft.y, barLeft.z);
-                const barP2 = project3D(barRight.x, barRight.y, barRight.z);
-                
-                sceneList.push({
-                    z: (barP1.z + barP2.z)/2 - 1,
-                    render: () => {
-                        ctx.beginPath();
-                        ctx.moveTo(barP1.x, barP1.y);
-                        ctx.lineTo(barP2.x, barP2.y);
-                        ctx.strokeStyle = '#71717a';
-                        ctx.lineWidth = 4 * barP1.scale;
-                        ctx.shadowColor = 'rgba(0,0,0,0.5)';
-                        ctx.shadowBlur = 4;
-                        ctx.stroke();
-                        ctx.shadowBlur = 0;
-
-                        // 중량 디스크 원반
-                        const drawDisc = (px, py, scale) => {
-                            ctx.beginPath();
-                            ctx.arc(px, py, 14 * scale, 0, Math.PI * 2);
-                            ctx.fillStyle = '#27272a';
-                            ctx.fill();
-                            ctx.beginPath();
-                            ctx.arc(px, py, 10 * scale, 0, Math.PI * 2);
-                            ctx.fillStyle = '#18181b';
-                            ctx.fill();
-                        };
-                        drawDisc(barP1.x, barP1.y, barP1.scale);
-                        drawDisc(barP2.x, barP2.y, barP2.scale);
-                    }
-                });
-            } else if (equipType === 'dumbbells') {
-                const dbP1 = project3D(lHand.x, lHand.y, lHand.z);
-                const dbP2 = project3D(rHand.x, rHand.y, rHand.z);
-
-                const drawDumbbell = (px, py, scale) => {
-                    sceneList.push({
-                        z: px.z - 2,
-                        render: () => {
-                            ctx.beginPath();
-                            ctx.rect(px - 10 * scale, py - 4 * scale, 20 * scale, 8 * scale);
-                            ctx.fillStyle = '#18181b';
-                            ctx.fill();
-                            ctx.beginPath();
-                            ctx.arc(px - 10 * scale, py, 9 * scale, 0, Math.PI*2);
-                            ctx.arc(px + 10 * scale, py, 9 * scale, 0, Math.PI*2);
-                            ctx.fillStyle = '#09090b';
-                            ctx.fill();
-                        }
-                    });
-                };
-                drawDumbbell(dbP1.x, dbP1.y, dbP1.scale);
-                drawDumbbell(dbP2.x, dbP2.y, dbP2.scale);
-            }
-
-            // 깊이(Z) 궤적 내림차순 정렬 (앞에 있는 피스가 뒤에 있는 피스를 덮도록 렌더링)
-            sceneList.sort((a, b) => b.z - a.z);
-
-            // 순차 드로잉 파이프라인 개방
-            sceneList.forEach(obj => obj.render());
 
             animFrameId = requestAnimationFrame(playMotionEngine);
         }
     </script>
 
     <script>
-        /* ==========================================================================
-           5. 플래너 및 앱 생명주기 제어 루틴
-           ========================================================================== */
         const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
         function renderCalendar() {
             const grid = document.getElementById('calendar-grid');
+            if (!grid) return;
             grid.innerHTML = '';
 
             const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
             const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
             const prevMonthTotalDays = new Date(currentYear, currentMonth, 0).getDate();
 
-            document.getElementById('calendar-month-year').innerText = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+            const cMonthYear = document.getElementById('calendar-month-year');
+            if (cMonthYear) {
+                cMonthYear.innerText = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+            }
 
             // 전월 빈 칸 더미
             for (let i = firstDayIndex - 1; i >= 0; i--) {
@@ -1290,7 +1187,7 @@
         function selectDate(dateKey) {
             selectedDateKey = dateKey;
             const parts = dateKey.split('-');
-            document.getElementById('selected-date-str').innerText = `${parts[0]}년 ${parseInt(parts[1])}월 ${parseInt(parts[2])}일`;
+            setText('selected-date-str', `${parts[0]}년 ${parseInt(parts[1])}월 ${parseInt(parts[2])}일`);
 
             renderCalendar();
             renderDailyPlanner();
@@ -1308,9 +1205,9 @@
             renderCalendar();
         }
 
-        /* 일별 계획 보드 출력기 */
         function renderDailyPlanner() {
             const listContainer = document.getElementById('daily-workout-list');
+            if (!listContainer) return;
             listContainer.innerHTML = '';
 
             const routine = userRoutines[selectedDateKey];
@@ -1341,15 +1238,17 @@
                     listContainer.appendChild(item);
                 });
 
-                if (routine.isCompleted) {
-                    completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center space-x-1 bg-brandAccent text-zinc-950 shadow-md";
-                    completeBtnText.innerText = "운동 완료됨";
-                } else {
-                    completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1 bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800";
-                    completeBtnText.innerText = "완료하기";
+                if (completeBtn && completeBtnText) {
+                    if (routine.isCompleted) {
+                        completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center space-x-1 bg-brandAccent text-zinc-950 shadow-md";
+                        completeBtnText.innerText = "운동 완료됨";
+                    } else {
+                        completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1 bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800";
+                        completeBtnText.innerText = "완료하기";
+                    }
+                    completeBtn.disabled = false;
+                    completeBtn.style.opacity = "1";
                 }
-                completeBtn.disabled = false;
-                completeBtn.style.opacity = "1";
             } else {
                 listContainer.innerHTML = `
                     <div class="flex flex-col items-center justify-center py-8 text-center text-brandGray">
@@ -1358,16 +1257,19 @@
                         <p class="text-[10px] text-zinc-600 mt-1">간편 추가 도구로 빠르게 채우세요.</p>
                     </div>
                 `;
-                completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1 bg-zinc-950 text-zinc-800 border border-zinc-900";
-                completeBtnText.innerText = "기록 없음";
-                completeBtn.disabled = true;
-                completeBtn.style.opacity = "0.5";
+                if (completeBtn && completeBtnText) {
+                    completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1 bg-zinc-950 text-zinc-800 border border-zinc-900";
+                    completeBtnText.innerText = "기록 없음";
+                    completeBtn.disabled = true;
+                    completeBtn.style.opacity = "0.5";
+                }
             }
         }
 
-        /* 64종의 거대한 운동 목록 드롭다운 채우기 (부위별 대분류 정렬 UI 적용) */
+        /* 63종의 거대한 운동 목록 드롭다운 채우기 (부위별 대분류 정렬 UI 적용) */
         function initWorkoutDropdown() {
             const dropdown = document.getElementById('workout-select-dropdown');
+            if (!dropdown) return;
             dropdown.innerHTML = '';
             
             // 직관적인 부위 대분류 정렬 순서 정의
@@ -1384,13 +1286,11 @@
             ];
 
             categories.forEach(cat => {
-                // 해당 카테고리에 속하는 운동 필터링 및 이름 가나다 순 정렬
                 const catWorkouts = WORKOUT_DATABASE
                     .filter(w => w.category === cat.key)
                     .sort((a, b) => a.name.localeCompare(b.name));
 
                 if (catWorkouts.length > 0) {
-                    // HTML 표준 optgroup 태그를 사용해 그룹화 헤더 생성
                     const optGroup = document.createElement('optgroup');
                     optGroup.label = `─── ${cat.label} ───`;
                     optGroup.className = 'text-brandAccent bg-brandDark font-bold';
@@ -1410,6 +1310,7 @@
 
         function addWorkoutToSelectedDay() {
             const dropdown = document.getElementById('workout-select-dropdown');
+            if (!dropdown) return;
             const workoutId = dropdown.value;
             if (!workoutId) return;
 
@@ -1424,7 +1325,7 @@
 
             userRoutines[selectedDateKey].workouts.push(workoutId);
             const workoutObj = WORKOUT_DATABASE.find(w => w.id === workoutId);
-            showToast(`[${workoutObj.name}] 추가 완료!`);
+            showToast(`[${workoutObj ? workoutObj.name : '운동'}] 추가 완료!`);
             saveToStorage();
         }
 
@@ -1438,7 +1339,7 @@
                 delete userRoutines[selectedDateKey];
             }
 
-            showToast(`[${workoutObj.name}] 제거되었습니다.`);
+            showToast(`[${workoutObj ? workoutObj.name : '운동'}] 제거되었습니다.`);
             saveToStorage();
         }
 
@@ -1454,7 +1355,6 @@
             saveToStorage();
         }
 
-        /* 9대 운동 부위 분석 통계 모듈 */
         function updateMuscleStats() {
             const counts = { back: 0, chest: 0, shoulders: 0, legs: 0, biceps: 0, triceps: 0, forearms: 0, abs: 0, cardio: 0 };
             let total = 0;
@@ -1476,6 +1376,7 @@
             });
 
             const statContainer = document.getElementById('muscle-distribution-stats');
+            if (!statContainer) return;
             statContainer.innerHTML = '';
 
             const categories = [
@@ -1507,7 +1408,6 @@
             });
         }
 
-        /* 앱 마운트 및 가동 */
         window.onload = function() {
             initStorage();
             selectWorkout('deadlift');
@@ -1515,20 +1415,23 @@
             initWorkoutDropdown();
 
             // 다이렉트 당일 추가 버튼 바인딩
-            document.getElementById('add-to-calendar-direct').onclick = () => {
-                if (!userRoutines[selectedDateKey]) {
-                    userRoutines[selectedDateKey] = { workouts: [], isCompleted: false };
-                }
+            const directAddBtn = document.getElementById('add-to-calendar-direct');
+            if (directAddBtn) {
+                directAddBtn.onclick = () => {
+                    if (!userRoutines[selectedDateKey]) {
+                        userRoutines[selectedDateKey] = { workouts: [], isCompleted: false };
+                    }
 
-                if (userRoutines[selectedDateKey].workouts.includes(activeWorkout.id)) {
-                    showToast("이미 오늘 루틴에 등록된 운동입니다.");
-                    return;
-                }
+                    if (userRoutines[selectedDateKey].workouts.includes(activeWorkout.id)) {
+                        showToast("이미 오늘 루틴에 등록된 운동입니다.");
+                        return;
+                    }
 
-                userRoutines[selectedDateKey].workouts.push(activeWorkout.id);
-                showToast(`[${activeWorkout.name}] 루틴에 추가 완료!`);
-                saveToStorage();
-            };
+                    userRoutines[selectedDateKey].workouts.push(activeWorkout.id);
+                    showToast(`[${activeWorkout.name}] 루틴에 추가 완료!`);
+                    saveToStorage();
+                };
+            }
 
             selectDate("2026-07-12"); // 기본 지정일
             resizeCanvas();
