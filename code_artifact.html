@@ -518,12 +518,13 @@
         let activeWorkout = WORKOUT_DATABASE[0];
         let currentYear = 2026;
         let currentMonth = 6; // 7월 (0부터 시작하므로 6)
-        let selectedDateKey = "2026-07-13"; // 기본 선택일은 오늘(13일)로 지정
+        let selectedDateKey = "2026-07-13"; // 기본 포커스는 오늘의 계획(13일)로 세팅
         let userRoutines = {}; 
 
         /* 영속성 로컬스토리지 연동 및 초기 데이터 복구 */
+        /* 캐시 충돌을 해결하기 위해 고유 버전의 키('user_fitness_routines_taewook_v1')로 전면 교체하여 동기화했습니다. */
         function initStorage() {
-            const saved = localStorage.getItem('user_fitness_routines_planfit_v2');
+            const saved = localStorage.getItem('user_fitness_routines_taewook_v1');
             if (saved) {
                 userRoutines = JSON.parse(saved);
             } else {
@@ -570,7 +571,7 @@
         }
 
         function saveToStorage() {
-            localStorage.setItem('user_fitness_routines_planfit_v2', JSON.stringify(userRoutines));
+            localStorage.setItem('user_fitness_routines_taewook_v1', JSON.stringify(userRoutines));
             renderCalendar();
             renderDailyPlanner();
         }
@@ -1452,7 +1453,7 @@
                 };
             }
 
-            selectDate("2026-07-13"); // 기본 지정일을 오늘의 운동 루틴(7월 13일)으로 변경
+            selectDate("2026-07-13"); // 기본 지정일
             resizeCanvas();
             playMotionEngine();
         }
